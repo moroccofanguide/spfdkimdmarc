@@ -137,3 +137,119 @@ ol.how li{margin:8px 0}
 .cur{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel);margin:8px 0 4px}
 .cur button{background:transparent;color:var(--text);padding:7px 14px;font-size:.9rem;border-radius:7px}
 .cur button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* ===== Refonte 2026-12 : guide de style UI (1 détails UX, 2 barre d'onglets, 3 élément dominant) ===== */
+:root{--bg:#f4f6fb;--accent:#2347c5;--r:16px;--ease:cubic-bezier(.2,.7,.2,1);--hero:#0b1533;--hero-2:#16275c}
+@media (prefers-color-scheme: dark){:root{--bg:#080e1d;--panel:#0f1830;--accent:#8fb1ff;--hero:#0f1c40;--hero-2:#0a1330}}
+body{font-size:16px;line-height:1.65;padding-bottom:96px}
+.wrap{padding:0 18px}
+
+/* 3 · un seul élément dominant : le titre + le champ du domaine */
+header.top.hero{margin:0 -18px;padding:34px 18px 4px;background:linear-gradient(160deg,var(--hero-2),var(--hero));color:#fff}
+header.top.hero h1{color:#fff;font-size:clamp(2.35rem,11vw,4.4rem);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:0;max-width:14ch}
+@media (min-width:721px){header.top.hero{margin:0;border-radius:0 0 28px 28px;padding:56px 40px 4px}header.top.hero h1{max-width:18ch}}
+#check{margin-top:0;margin-left:-18px;margin-right:-18px;border:0;border-radius:0 0 28px 28px;background:linear-gradient(180deg,var(--hero),var(--hero) 0);padding:22px 18px 28px;color:#cbd5e1}
+@media (min-width:721px){#check{margin-left:0;margin-right:0;padding:22px 40px 36px}}
+#check h2{color:#fff;font-size:.95rem;font-weight:600;opacity:.85}
+#check .step{background:#fff;color:var(--hero)}
+#check .hint{color:#aab6d3}
+#f-check{position:relative;gap:10px;align-items:stretch}
+#f-check .flab{flex:0 0 100%}
+.flab{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin:0 0 -2px}
+#check .flab{color:#e2e8f0}
+#f-check input{background:#fff;color:#0f172a;border:2px solid transparent;font-size:1.15rem;padding:16px 16px;border-radius:14px}
+#f-check input::placeholder{color:#8a96b2}
+#f-check button{padding:0 22px;border-radius:14px;background:#fff;color:var(--hero);font-size:1rem}
+#f-check input[aria-invalid=true]{border-color:#f87171}
+input[aria-invalid=true]{border-color:var(--bad)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,#fff);outline-offset:2px}
+#f-check input:focus{border-color:#8fb1ff;outline:none}
+
+/* typo : le reste est petit et discret */
+.hint,.note,.meta{font-size:.88rem}
+.panel{border-radius:var(--r);padding:20px;border-color:transparent;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.10)}
+@media (prefers-color-scheme: dark){.panel{border-color:var(--line);box-shadow:none}}
+.panel h2{font-size:1.05rem}
+#h-what,#h-guides,#h-faq{font-size:1.5rem;letter-spacing:-.02em}
+.step{width:28px;height:28px}
+article h1{font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:.35em 0 .25em}
+article h2{font-size:1.45rem;letter-spacing:-.015em}
+.crumbs{margin-top:20px}
+
+/* boutons : pastille, état de chargement (8) */
+button,.btn{border-radius:12px;min-height:44px;transition:transform .15s var(--ease),opacity .2s}
+button:active,.btn:active{transform:scale(.97)}
+button[disabled]{opacity:1;position:relative;color:transparent!important;cursor:progress}
+button[disabled]::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-color:var(--accent) transparent var(--accent) var(--accent);animation:spin .7s linear infinite}
+#f-check button[disabled]::after{border-color:var(--hero) transparent var(--hero) var(--hero)}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.ghost{min-height:36px}
+input[type=text],select{border-radius:12px;padding:12px 14px;font-size:1rem}
+
+/* 1 · silhouette pendant le chargement */
+.skel{display:grid;gap:10px;margin:14px 0 4px}
+.skel i{display:block;height:54px;border-radius:12px;background:linear-gradient(90deg,rgba(148,163,184,.18) 25%,rgba(148,163,184,.34) 50%,rgba(148,163,184,.18) 75%);background-size:200% 100%;animation:shine 1.2s linear infinite}
+.skel i.s{height:30px;width:60%}
+@keyframes shine{to{background-position:-200% 0}}
+
+/* 6 · apparition discrète, élément par élément */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.status,.rec,.hire,.card,.plan,.cards>*{animation:rise .35s var(--ease) both}
+.cards>*:nth-child(2),.plans>*:nth-child(2){animation-delay:.06s}
+.cards>*:nth-child(3),.plans>*:nth-child(3){animation-delay:.12s}
+.cards>*:nth-child(4){animation-delay:.18s}
+#r-check>*:nth-child(2){animation-delay:.07s}#r-check>*:nth-child(3){animation-delay:.14s}#r-check>*:nth-child(4){animation-delay:.21s}#r-check>*:nth-child(n+5){animation-delay:.28s}
+
+/* 7 · écran vide qui dit quoi faire */
+#r-spf .note:only-child,#dkim-help .note:only-child{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin:10px 0 0}
+.status{border-radius:12px;padding:12px 14px}
+.card{border-radius:14px;border-color:transparent;background:var(--panel);box-shadow:0 1px 2px rgba(15,23,42,.05);transition:transform .2s var(--ease),box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(15,23,42,.35)}
+.card strong{font-size:1.05rem}
+.home-cards .card{background:var(--bg)}
+.panel .card{background:var(--bg);box-shadow:none}
+@media (prefers-color-scheme: dark){.panel .card{background:var(--bg)}}
+.cta{border-left-width:0;background:linear-gradient(160deg,var(--hero-2),var(--hero));color:#cbd5e1;border-radius:var(--r);border:0}
+.cta strong{color:#fff}.cta a{color:#fff}
+.cta input{background:#fff;color:#0f172a;border-color:transparent}
+.cta button{background:#fff;color:var(--hero)}
+.cta button[disabled]::after{border-color:var(--hero) transparent var(--hero) var(--hero)}
+.plan{border-radius:20px;border-color:transparent;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 30px -16px rgba(15,23,42,.2)}
+.plan.main{border:2px solid var(--accent)}
+.plan .price{font-size:2.8rem;letter-spacing:-.03em}
+.toc{border-radius:14px;border-color:transparent}
+table{font-size:.9rem} th,td{border-color:var(--line)}
+
+/* en-tête : sobre */
+header.site{border-bottom-color:transparent;background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.bar{height:56px}
+.desk a{border-radius:99px}
+.desk a.nav-cta{border-radius:99px}
+.mnav summary{border-radius:99px}
+.mpanel{box-shadow:0 20px 40px rgba(15,23,42,.18);border-radius:0 0 20px 20px;top:57px}
+
+/* 2 · barre d'onglets mobile : icônes au trait, pastille qui glisse, seul l'actif montre son libellé */
+.tabbar{display:none}
+@media (max-width:720px){
+  .tabbar{display:flex;position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    width:min(calc(100% - 28px),420px);padding:6px;gap:4px;border-radius:99px;
+    background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+    box-shadow:0 10px 30px -8px rgba(15,23,42,.35),0 0 0 1px var(--line)}
+  .tabbar a{position:relative;z-index:1;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 10px;border-radius:99px;
+    color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:600;overflow:hidden;white-space:nowrap;transition:flex-grow .3s var(--ease),color .2s}
+  .tabbar a[aria-current]{flex-grow:2.3;color:var(--ink)}
+  .tabbar svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar span{max-width:0;opacity:0;transition:max-width .3s var(--ease),opacity .2s}
+  .tabbar a[aria-current] span{max-width:80px;opacity:1}
+  .tabbar .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;width:0;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));transition:transform .35s var(--ease),width .35s var(--ease)}
+  html{scroll-padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+/* correctif : libellé au-dessus du champ, champ + bouton sur une ligne */
+#f-check,#f-dkim{flex-wrap:wrap}
+#f-check .flab,#f-dkim .flab{flex:0 0 100%}
+#f-check input,#f-dkim input{flex:1 1 0;min-width:0}
+#f-dkim{gap:8px;align-items:stretch}
+header.top.hero{background:radial-gradient(120% 90% at 85% -10%,var(--hero-2),var(--hero) 70%)}
+@media (min-width:721px){header.top.hero{border-radius:28px 28px 0 0;margin-top:8px}}
+@media (max-width:720px){header.top.hero{border-radius:0}}

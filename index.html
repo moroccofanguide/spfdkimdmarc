@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=86af2691">
+<link rel="stylesheet" href="/assets/style.css?v=6c571568">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SPF, DKIM & DMARC Checker and Record Generator","url":"https://spfdkimdmarc.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check your domain's SPF, DKIM and DMARC records and get the exact DNS entries for Google Workspace, Microsoft 365, Zoho Mail or OVHcloud. Free."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I have two SPF records?","acceptedAnswer":{"@type":"Answer","text":"No. A domain must publish a single TXT record starting with v=spf1. Two records make SPF fail with a permanent error. Merge every service into one record, as the generator does. More on SPF."}},{"@type":"Question","name":"Why is my email still going to spam?","acceptedAnswer":{"@type":"Answer","text":"SPF, DKIM and DMARC prove that mail really comes from you, but content, sending reputation, complaint rates and blocklists also matter. Fix authentication first, then look at the rest."}},{"@type":"Question","name":"~all or -all?","acceptedAnswer":{"@type":"Answer","text":"Google recommends ~all, Microsoft recommends -all. Start with ~all, and switch to -all once you are sure every legitimate sender is in the record."}},{"@type":"Question","name":"Do I need all three?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you send any volume. Gmail and Yahoo require SPF and DKIM plus a DMARC record from senders of more than 5,000 messages a day, and even small senders get better delivery with all three in place."}},{"@type":"Question","name":"Where do I find my DKIM selector?","acceptedAnswer":{"@type":"Answer","text":"Open a message you sent, view its original headers, and look for the s= value in the DKIM-Signature header. Google Workspace uses google by default and Microsoft 365 uses selector1 and selector2."}},{"@type":"Question","name":"How long until DNS changes are visible?","acceptedAnswer":{"@type":"Answer","text":"Usually minutes, sometimes a few hours depending on the record's TTL. Run the check again later if a new record does not show up yet."}}]}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>
@@ -27,14 +27,15 @@
 <body>
 <header class="site"><div class="wrap bar"><a class="brand" href="/" aria-label="spfdkimdmarc.com home"><img src="/assets/logo.svg?v=2fff921f" width="32" height="32" alt=""><span class="wm"><span class="wm-a">spf</span><span class="wm-b">dkim</span><span class="wm-a">dmarc</span><span class="wm-c">.com</span></span></a><nav class="desk" aria-label="Main"><ul><li><a href="/" aria-current="page">Checker</a></li><li><a href="/spf/">SPF</a></li><li><a href="/dkim/">DKIM</a></li><li><a href="/dmarc/">DMARC</a></li><li><a href="/guides/">Guides</a></li><li><a class="nav-cta" href="/setup-service/">Get it done</a></li></ul></nav><details class="mnav"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></summary><nav class="mpanel" aria-label="Mobile"><div class="grp"><p>Tools</p><a href="/#check">Check a domain</a><a href="/#h-spf">SPF record generator</a><a href="/#h-dkim">DKIM checker</a><a href="/#h-dmarc">DMARC record generator</a></div><div class="grp"><p>Learn</p><a href="/spf/">SPF explained</a><a href="/dkim/">DKIM explained</a><a href="/dmarc/">DMARC explained</a></div><div class="grp"><p>Provider guides</p><a href="/guides/google-workspace/">Google Workspace</a><a href="/guides/microsoft-365/">Microsoft 365</a><a href="/guides/zoho-mail/">Zoho Mail</a><a href="/guides/ovhcloud/">OVHcloud</a><a href="/guides/">All guides</a></div><div class="grp"><p>Need help?</p><a href="/setup-service/">Done-for-you setup, from 49 € / $49</a></div></nav></details></div></header>
 <div class="wrap">
-<header class="top">
+<header class="top hero">
   <h1>SPF, DKIM &amp; DMARC checker and record generator</h1>
 </header>
 
 <section class="panel" id="check" aria-labelledby="h-check">
   <h2 id="h-check"><span class="step">1</span>Check your domain</h2>
   <form id="f-check" class="row">
-    <input id="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
+    <label class="flab" for="domain">Domain name</label>
+    <input id="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com">
     <button id="b-check" type="submit">Check</button>
   </form>
   <p class="hint after">Enter your domain to read its MX, SPF and DMARC records, then get the exact DNS entries to fix them. Everything runs in your browser: nothing is stored.</p>
@@ -58,7 +59,8 @@
   <p class="hint">DKIM keys are created by your email provider, not by you. Follow the steps for each service, then check the record is published.</p>
   <div id="dkim-help"></div>
   <form id="f-dkim" class="row" style="margin-top:10px">
-    <input id="selector" type="text" spellcheck="false" placeholder="DKIM selector, e.g. google or selector1" aria-label="DKIM selector">
+    <label class="flab" for="selector">DKIM selector</label>
+    <input id="selector" type="text" spellcheck="false" placeholder="e.g. google or selector1">
     <button id="b-dkim" type="submit">Verify DKIM</button>
   </form>
   <div id="r-dkim" aria-live="polite"></div>
@@ -106,6 +108,8 @@
 </section>
 <footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Contact</a></div><p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>
 </div>
+<nav class="tabbar" aria-label="Sections"><i class="pill" aria-hidden="true"></i><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Checker</span></a><a href="/spf/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>SPF</span></a><a href="/dkim/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3.5M20 12v2.5"/></svg><span>DKIM</span></a><a href="/dmarc/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>DMARC</span></a><a href="/guides/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 8.5h6M8 12h6"/></svg><span>Guides</span></a></nav>
+<script>(function(){var n=document.querySelector('.tabbar');if(!n)return;var a=[].slice.call(n.querySelectorAll('a')),c=a.findIndex(function(x){return x.hasAttribute('aria-current')}),pl=n.querySelector('.pill');function put(i){var el=a[i];if(!el||!pl)return;pl.style.width=el.offsetWidth+'px';pl.style.transform='translateX('+el.offsetLeft+'px)';}var prev=-1;try{prev=parseInt(sessionStorage.getItem('tab'),10);}catch(e){}if(c<0){pl.style.opacity=0;return;}if(prev>=0&&prev!==c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){pl.style.transition='none';put(prev);pl.offsetWidth;pl.style.transition='';}requestAnimationFrame(function(){put(c);});try{sessionStorage.setItem('tab',c);}catch(e){}addEventListener('resize',function(){pl.style.transition='none';put(c);});})();</script>
 <script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});});</script>
 <script>
 (function(){
@@ -161,6 +165,14 @@ function record(type, host, value, id){
   return '<div class="rec"><div class="head"><div><span>Type</span> <strong>'+type+'</strong> &nbsp; <span>Host / Name</span> <strong>'+esc(host)+'</strong></div>'+
     '<button class="ghost" type="button" data-copy="'+id+'">Copy value</button></div><code id="'+id+'">'+esc(value)+'</code></div>';
 }
+var SKEL = '<div class="skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
+(function(){
+  var d = $("domain"), f = $("f-check");
+  function v(){ var x = d.value.trim(); var ok = !x || /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(x); d.setAttribute("aria-invalid", ok ? "false" : "true"); f.classList.toggle("bad", !ok); }
+  d.addEventListener("input", v);
+  var s = $("selector");
+  s.addEventListener("input", function(){ var ok = !s.value.trim() || /^[a-z0-9._-]+$/i.test(s.value.trim()); s.setAttribute("aria-invalid", ok ? "false" : "true"); });
+})();
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-copy]"); if(!b) return;
   var t = $(b.getAttribute("data-copy")).textContent;
@@ -234,7 +246,7 @@ $("f-check").addEventListener("submit", async function(e){
   var d = cleanDomain($("domain").value);
   if (!d){ $("r-check").innerHTML = status("bad","Enter a valid domain","For example: example.com"); return; }
   $("domain").value = d;
-  var b = $("b-check"); b.disabled = true; b.textContent = "Checking…";
+  var b = $("b-check"); b.disabled = true; b.textContent = "Checking…"; $("r-check").innerHTML = SKEL;
   try {
     var res = await Promise.all([doh(d,"MX"), doh(d,"TXT"), doh("_dmarc."+d,"TXT")]);
     var mx = (res[0].Answer||[]).filter(function(a){return a.type===15;}).map(function(a){ return a.data.split(" ").pop(); });
@@ -287,7 +299,7 @@ $("f-dkim").addEventListener("submit", async function(e){
   var sel = ($("selector").value||"").trim().toLowerCase().replace(/\._domainkey.*$/,"");
   if (!d){ $("r-dkim").innerHTML = status("bad","Enter your domain in step 1 first",""); return; }
   if (!/^[a-z0-9._-]+$/.test(sel)){ $("r-dkim").innerHTML = status("bad","Enter a DKIM selector","Your provider shows it in its DKIM settings, for example google or selector1."); return; }
-  var b = $("b-dkim"); b.disabled = true; b.textContent = "Checking…";
+  var b = $("b-dkim"); b.disabled = true; b.textContent = "Checking…"; $("r-dkim").innerHTML = SKEL;
   var name = sel+"._domainkey."+d;
   try {
     var j = await doh(name,"TXT");

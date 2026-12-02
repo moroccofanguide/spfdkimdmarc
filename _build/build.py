@@ -80,6 +80,34 @@ BURGER = ('<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><p
           '<path class="l3" d="M3 18h18"/></svg>')
 
 
+ICONS = {
+    "/": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    "/spf/": '<path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+    "/dkim/": '<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3.5M20 12v2.5"/>',
+    "/dmarc/": '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+    "/guides/": '<path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 8.5h6M8 12h6"/>',
+}
+
+
+def tabbar(path):
+    items = []
+    for h, t in NAV:
+        cur = h == path or (h != "/" and path.startswith(h))
+        items.append('<a href="%s"%s><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">%s</svg><span>%s</span></a>'
+                     % (h, ' aria-current="page"' if cur else "", ICONS[h], t))
+    return '<nav class="tabbar" aria-label="Sections"><i class="pill" aria-hidden="true"></i>%s</nav>' % "".join(items)
+
+
+TAB_JS = ("<script>(function(){var n=document.querySelector('.tabbar');if(!n)return;var a=[].slice.call(n.querySelectorAll('a')),"
+          "c=a.findIndex(function(x){return x.hasAttribute('aria-current')}),pl=n.querySelector('.pill');"
+          "function put(i){var el=a[i];if(!el||!pl)return;pl.style.width=el.offsetWidth+'px';pl.style.transform='translateX('+el.offsetLeft+'px)';}"
+          "var prev=-1;try{prev=parseInt(sessionStorage.getItem('tab'),10);}catch(e){}"
+          "if(c<0){pl.style.opacity=0;return;}"
+          "if(prev>=0&&prev!==c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){pl.style.transition='none';put(prev);pl.offsetWidth;pl.style.transition='';}"
+          "requestAnimationFrame(function(){put(c);});try{sessionStorage.setItem('tab',c);}catch(e){}"
+          "addEventListener('resize',function(){pl.style.transition='none';put(c);});})();</script>")
+
+
 def header(path, nav):
     groups = "".join(
         '<div class="grp"><p>%s</p>%s</div>' % (g, "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == path else "", t) for h, t in items))
@@ -190,6 +218,9 @@ def render(p, by_path):
     out.append('<footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Contact</a></div>'
                '<p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>')
     out.append("</div>")
+    if p["path"] != "/404.html":
+        out.append(tabbar(p["path"]))
+        out.append(TAB_JS)
     out.append("<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});});</script>")
     if p["type"] == "home":
         with open(os.path.join(HERE, "tool.js"), encoding="utf-8") as f:
