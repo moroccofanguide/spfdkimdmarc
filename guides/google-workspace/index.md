@@ -91,7 +91,7 @@ Some DNS panels add your domain automatically. If you typed `google._domainkey.e
 
 Sources: Google Workspace Admin Help, [Set up SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [Set up DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [Set up DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc).
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

@@ -5,6 +5,8 @@
 URL: https://spfdkimdmarc.com/setup-service/  
 Updated: 2026-10-19
 
+**Free audit first: nothing is due before you agree to the quote.** Fix is 49 € / $49 per domain, Complete 99 € / $99.
+
 You know your email needs SPF, DKIM and DMARC, but you would rather not edit DNS records yourself, or the checker found problems you don't know how to fix. Send us your domain: we work out what every service sending your mail needs, write the records and check that everything passes.
 
 ## Fix
@@ -19,7 +21,7 @@ For a domain using one email provider.
 - DMARC record in monitoring mode
 - Final check that a test message passes all three
 
-[Request the Fix plan](mailto:help@spfdkimdmarc.com?subject=Setup%20request%3A%20Fix%20plan&body=Domain%3A%20%0AEmail%20provider%3A%20%0AWhat%20is%20wrong%20(if%20known)%3A%20%0A)
+[Get my free audit (Fix)](mailto:help@spfdkimdmarc.com?subject=Setup%20request%3A%20Fix%20plan&body=Domain%3A%20%0AEmail%20provider%3A%20%0AWhat%20is%20wrong%20(if%20known)%3A%20%0A)
 
 Most complete
 
@@ -35,13 +37,13 @@ For domains with several services sending email.
 - Step-by-step move to `p=quarantine`, then `p=reject`
 - Follow-up over 30 days
 
-[Request the Complete plan](mailto:help@spfdkimdmarc.com?subject=Setup%20request%3A%20Complete%20plan&body=Domain%3A%20%0AEmail%20provider%3A%20%0AOther%20services%20sending%20email%20(newsletter%2C%20CRM%2C%20website...)%3A%20%0A)
+[Get my free audit (Complete)](mailto:help@spfdkimdmarc.com?subject=Setup%20request%3A%20Complete%20plan&body=Domain%3A%20%0AEmail%20provider%3A%20%0AOther%20services%20sending%20email%20(newsletter%2C%20CRM%2C%20website...)%3A%20%0A)
 
 Prices excluding any taxes. Several domains? Ask for a quote.
 
 ## How it works
 
-1. **Send your domain.** Use one of the buttons above, or write to [help@spfdkimdmarc.com](mailto:help@spfdkimdmarc.com) with your domain and the services that send your email.
+1. **Send your domain.** Use one of the email buttons above, or write to [help@spfdkimdmarc.com](mailto:help@spfdkimdmarc.com) with your domain and the services that send your email.
 2. **Free audit.** We check your current records and reply with what is wrong and the plan that fits. You only pay if you go ahead.
 3. **Records delivered.** You get the exact DNS entries and where to paste them in your DNS panel, or we publish them with temporary access.
 4. **Verification.** We confirm that SPF, DKIM and DMARC pass on real messages, and fix anything that does not.
@@ -52,7 +54,7 @@ A Linux systems engineer with more than ten years of experience running servers,
 
 **Prefer to do it yourself?** The free checker gives you the exact records for your domain.
 
-[Open the checker](https://spfdkimdmarc.com/#check)
+[Check my domain for free](https://spfdkimdmarc.com/#check)
 
 ## Questions
 

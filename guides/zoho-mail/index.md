@@ -80,7 +80,7 @@ Each Zoho product may need its own domain authentication. Check the email authen
 
 Sources: Zoho Mail Help, [SPF configuration](https://www.zoho.com/mail/help/adminconsole/spf-configuration.html) and [DKIM configuration](https://www.zoho.com/mail/help/adminconsole/dkim-configuration.html).
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

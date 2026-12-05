@@ -141,6 +141,7 @@ $("f-check").addEventListener("submit", async function(e){
     var out = "";
     if (res[0].Status === 3) out += status("bad","Domain not found","This domain does not exist in DNS.");
     else if (!mx.length) out += status("warn","No MX record","This domain cannot receive email. That is fine for a send-only domain.");
+    else if (mx.length === 1 && mx[0] === ".") out += status("ok","Null MX: no incoming mail","This domain declares that it receives no email (RFC 7505).");
     else out += status("ok","MX found", mx.map(esc).join("<br>"));
     if (!spfs.length) out += status("bad","No SPF record","Generate one in step 2 and publish it as a TXT record on @.");
     else if (spfs.length > 1) out += status("bad","Several SPF records","Only one is allowed, so SPF fails. Merge them into the record from step 2.<br>"+spfs.map(esc).join("<br>"));
@@ -155,7 +156,9 @@ $("f-check").addEventListener("submit", async function(e){
       var dm = dmarcs[0], p = (dm.match(/;\s*p=(\w+)/i)||[])[1];
       out += status(p==="none" ? "warn" : "ok", p==="none" ? "DMARC found (monitoring only)" : "DMARC found", esc(dm)+(p==="none"?"<br>p=none does not protect your domain yet: move to quarantine once reports look clean.":""));
     }
-    if (/status (bad|warn)/.test(out)) out += '<p class="hire">Prefer not to edit DNS yourself? <a href="/setup-service/">We fix SPF, DKIM and DMARC for you, from 49 € / $49</a>.</p>';
+    var todo = (out.match(/class="status (bad|warn)"/g)||[]).length;
+    if (todo) out += '<p class="hire"><span>Prefer not to edit DNS yourself?</span><a class="btn" href="/setup-service/">Get my free audit</a><small>We fix SPF, DKIM and DMARC from 49 € / $49 per domain. You only pay if you go ahead.</small></p>';
+    if (res[0].Status !== 3) out = '<p class="verdict"><b>'+(todo ? todo+' of 3' : '3 of 3')+'</b><span>'+(todo ? (todo===1?'check needs':'checks need')+' attention' : 'checks passed')+' (MX, SPF, DMARC)</span></p>' + out;
     $("r-check").innerHTML = out;
     var detected = [];
     PROVIDERS.forEach(function(p){
@@ -175,7 +178,7 @@ $("f-check").addEventListener("submit", async function(e){
     renderSpf(); renderDmarc();
   } catch(err){
     $("r-check").innerHTML = status("bad","DNS lookup failed","Check your connection and try again. ("+esc(err.message)+")");
-  } finally { b.disabled = false; b.textContent = "Check"; }
+  } finally { b.disabled = false; b.textContent = "See my records"; }
 });
 
 /* Step 3: verify DKIM */
@@ -202,7 +205,7 @@ $("f-dkim").addEventListener("submit", async function(e){
     }
   } catch(err){
     $("r-dkim").innerHTML = status("bad","DNS lookup failed","Try again in a moment. ("+esc(err.message)+")");
-  } finally { b.disabled = false; b.textContent = "Verify DKIM"; }
+  } finally { b.disabled = false; b.textContent = "Check my DKIM key"; }
 });
 
 renderSpf(); renderDmarc();

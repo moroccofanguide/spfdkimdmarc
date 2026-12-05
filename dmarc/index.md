@@ -99,7 +99,7 @@ _dmarc.example.com   TXT  "v=DMARC1; p=reject"
 
 If the domain does not receive mail either, a null MX record (`MX 0 .`, defined in RFC 7505) tells senders not to try.
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

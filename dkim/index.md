@@ -84,7 +84,7 @@ The key in DNS does not match the private key used for signing. This happens whe
 
 Publishing the record is only half the job. Google Workspace needs **Start authentication**, Microsoft 365 needs signing enabled in the Defender portal, and Zoho needs the selector verified and enabled. See the [provider guides](https://spfdkimdmarc.com/guides/).
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

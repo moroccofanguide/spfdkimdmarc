@@ -253,3 +253,77 @@ header.site{border-bottom-color:transparent;background:color-mix(in srgb,var(--b
 header.top.hero{background:radial-gradient(120% 90% at 85% -10%,var(--hero-2),var(--hero) 70%)}
 @media (min-width:721px){header.top.hero{border-radius:28px 28px 0 0;margin-top:8px}}
 @media (max-width:720px){header.top.hero{border-radius:0}}
+header.top.hero .proof{margin:14px 0 6px;max-width:46ch;font-size:1rem;line-height:1.45;color:#fff;opacity:.9}
+.desk a.nav-cta{white-space:nowrap}
+@media (min-width:721px) and (max-width:960px){.desk a.nav-cta{font-size:.85rem;padding-left:10px;padding-right:10px}.desk ul{gap:0}.desk a{padding-left:7px;padding-right:7px}.brand .wm{font-size:.9rem}}
+
+/* ===== Reel 5 : hiérarchie 1 grand, 2 moyens, le reste petit ; une seule couleur vive, sur l'action ===== */
+:root{--act:#1f4fe0;--act-ink:#fff;--accent:#33415c;--muted:#586478}
+@media (prefers-color-scheme: dark){:root{--act:#84a9ff;--act-ink:#07102a;--accent:#c3cde0;--muted:#98a6bd}}
+/* l'action, seule en couleur vive */
+#b-check,#b-dkim,#f-check button,.cta button,.cta .btn,.hire .btn,.plan.main .btn,article>p>.btn,button.ghost[data-copy]{background:var(--act);color:var(--act-ink)!important;border-color:var(--act)}
+#f-check button[disabled],.cta button[disabled],#b-dkim[disabled]{color:transparent!important}
+#f-check button[disabled]::after,.cta button[disabled]::after,#b-dkim[disabled]::after{border-color:var(--act-ink) transparent var(--act-ink) var(--act-ink)}
+#check:has(.hire) #f-check button{background:#fff;color:var(--hero)!important}
+#check:has(.hire) #f-check button[disabled]{color:transparent!important}
+.plan .btn{background:transparent;color:var(--ink)!important;border:2px solid var(--line)}
+.plan.main .btn{border:2px solid var(--act)}
+/* le reste : neutre, petit, pâle */
+.bar .brand img{width:26px;height:26px;filter:saturate(.35)}
+.bar .brand .wm{font-size:.98rem;font-weight:600}
+.bar .brand .wm-b{color:var(--muted)}
+.desk a{font-size:.86rem;color:var(--muted)}
+.desk a[aria-current]{color:var(--ink)}
+.desk a.nav-cta,.desk a.nav-cta:hover{background:transparent;color:var(--ink);border:1px solid var(--line);opacity:1}
+.step{width:22px;height:22px;font-size:.74rem;background:var(--code);color:var(--muted)}
+article a,.panel a,footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.panel a.card,.card{text-decoration:none}
+article a.btn,.cta a.btn{text-decoration:none}
+.card:hover{border-color:var(--muted)}
+.crumbs,.meta{font-size:.78rem}
+.note,.hint{font-size:.82rem}
+footer{font-size:.76rem}
+footer .links{font-size:.76rem}
+.tabbar .pill{background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+/* accueil : héros = titre ; moyens = champ et bouton */
+header.top.hero .proof{font-size:.9rem;color:#b9c4de;opacity:1}
+#check h2#h-check{font-size:.82rem;font-weight:500;color:#aab6d3;opacity:1}
+#check .step{width:20px;height:20px;background:rgba(255,255,255,.14);color:#dbe3f5}
+#check .flab{font-size:.76rem;font-weight:500;color:#aab6d3}
+#check .hint{font-size:.78rem;color:#9aa8c8}
+#f-check button{font-size:1.1rem}
+/* résultat : héros = le compte ; moyens = les états et le bouton d'audit */
+.verdict{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:18px 0 8px;color:#fff}
+.verdict b{font-size:3.4rem;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.verdict span{font-size:.9rem;color:#b9c4de}
+#r-check .status b{font-size:1rem}
+#r-check .status .detail{font-size:.76rem;color:var(--muted)}
+.hire{border:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#fff}
+.hire>span{font-size:.9rem}
+#check .hire a.btn{font-size:1.1rem;padding:14px 22px;color:var(--act-ink);text-decoration:none}
+.hire small{font-size:.78rem;color:#9aa8c8}
+/* générateurs : héros = titre d'étape ; moyens = enregistrement et copie (ou champ et bouton) */
+#h-spf,#h-dkim,#h-dmarc{font-size:1.55rem;line-height:1.2;letter-spacing:-.02em}
+.rec code{font-size:.98rem}
+.rec .head{font-size:.78rem}
+/* pages de texte : héros = titre ; moyens = réponse d'ouverture et intertitres */
+article>h1+p:not(.meta):not(.lead),article>h1+p.meta+p{font-size:1.2rem;line-height:1.5;color:var(--ink)}
+article h2{font-size:1.35rem}
+article .toc{font-size:.82rem;color:var(--muted);background:transparent;padding:0 0 0 2px}
+article .toc strong{color:var(--muted);font-weight:600}
+.cta strong{display:block;font-size:1.65rem;line-height:1.15;margin-bottom:6px}
+.cta p{font-size:.85rem}
+.cta input{font-size:1.05rem}
+/* service : en tête, héros = titre ; moyens = audit gratuit et devise. Offre : héros = prix ; moyens = nom et bouton */
+.lead{font-size:.88rem}
+.lead strong{display:block;font-size:1.25rem;line-height:1.4;color:var(--ink);margin-bottom:4px}
+.cur button{font-size:1rem}
+.cur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.plan.main{border-color:var(--muted)}
+.plan .tag{background:var(--code);color:var(--muted);font-weight:600;font-size:.7rem}
+.plan h2{font-size:1.35rem}
+.plan .price{font-size:3.6rem;line-height:1.1}
+.plan .price span:not(.amt){font-size:.8rem}
+.plan .for,.plan ul{font-size:.84rem;color:var(--muted)}
+.plan .btn{font-size:1.05rem}
+.plan .price span:not(.amt){letter-spacing:0;margin-left:4px}

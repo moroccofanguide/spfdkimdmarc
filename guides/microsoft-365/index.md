@@ -85,7 +85,7 @@ If outgoing mail passes through an on-premises Exchange server or a filtering ga
 
 Sources: Microsoft Learn, [Set up SPF](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure) and [Set up DKIM](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure) for Microsoft 365.
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

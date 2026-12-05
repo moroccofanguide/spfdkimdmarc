@@ -126,7 +126,7 @@ v=spf1 -all
 
 Combine it with a DMARC `p=reject` record, described in the [DMARC guide](https://spfdkimdmarc.com/dmarc/#parked).
 
-**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [We can do it for you](https://spfdkimdmarc.com/setup-service/).
+**Check your domain now.** See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? [Get a free audit: we set it up from 49 € / $49 per domain](https://spfdkimdmarc.com/setup-service/).
 
 ## Questions
 

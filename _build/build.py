@@ -19,10 +19,10 @@ NAME = "spfdkimdmarc.com"
 NAV = [("/", "Checker"), ("/spf/", "SPF"), ("/dkim/", "DKIM"), ("/dmarc/", "DMARC"), ("/guides/", "Guides")]
 
 CTA = """<div class="cta">
-  <p><strong>Check your domain now.</strong> See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? <a href="/setup-service/">We can do it for you</a>.</p>
+  <p><strong>Check your domain now.</strong> See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? <a href="/setup-service/">Get a free audit: we set it up from 49 € / $49 per domain</a>.</p>
   <form class="row" action="/" method="get">
     <input type="text" name="d" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
-    <button type="submit">Check</button>
+    <button type="submit">See my records</button>
   </form>
 </div>"""
 
@@ -115,7 +115,7 @@ def header(path, nav):
     return ('<header class="site"><div class="wrap bar">'
             '<a class="brand" href="/" aria-label="%s home"><img src="/assets/logo.svg" width="32" height="32" alt="">'
             '<span class="wm"><span class="wm-a">spf</span><span class="wm-b">dkim</span><span class="wm-a">dmarc</span><span class="wm-c">.com</span></span></a>'
-            '<nav class="desk" aria-label="Main"><ul>%s<li><a class="nav-cta" href="/setup-service/">Get it done</a></li></ul></nav>'
+            '<nav class="desk" aria-label="Main"><ul>%s<li><a class="nav-cta" href="/setup-service/">Setup from 49 € / $49</a></li></ul></nav>'
             '<details class="mnav"><summary aria-label="Menu">%s</summary><nav class="mpanel" aria-label="Mobile">%s</nav></details>'
             '</div></header>') % (NAME, nav, BURGER, groups)
 
@@ -215,7 +215,7 @@ def render(p, by_path):
             out.append("</div></section>")
         out.append("</article>")
 
-    out.append('<footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Contact</a></div>'
+    out.append('<footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Email help@spfdkimdmarc.com</a></div>'
                '<p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>')
     out.append("</div>")
     if p["path"] != "/404.html":
