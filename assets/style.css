@@ -269,7 +269,7 @@ header.top.hero .proof{margin:14px 0 6px;max-width:46ch;font-size:1rem;line-heig
 .plan .btn{background:transparent;color:var(--ink)!important;border:2px solid var(--line)}
 .plan.main .btn{border:2px solid var(--act)}
 /* le reste : neutre, petit, pâle */
-.bar .brand img{width:26px;height:26px;filter:saturate(.35)}
+.bar .brand img{width:30px;height:30px}
 .bar .brand .wm{font-size:.98rem;font-weight:600}
 .bar .brand .wm-b{color:var(--muted)}
 .desk a{font-size:.86rem;color:var(--muted)}
