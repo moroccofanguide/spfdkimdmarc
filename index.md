@@ -1,4 +1,4 @@
-# SPF, DKIM & DMARC checker and record generator
+# SPF DKIM DMARC checker and record generator
 
 > Check your domain's SPF, DKIM and DMARC records and get the exact DNS entries for Google Workspace, Microsoft 365, Zoho Mail or OVHcloud. Free.
 

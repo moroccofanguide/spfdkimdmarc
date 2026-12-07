@@ -181,6 +181,8 @@ def render(p, by_path):
     out.extend(jsonld(o) for o in ld)
     out.append('<script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>')
     out.append("</head>\n<body>")
+    if p.get("band"):
+        out.append('<p class="topband">%s</p>' % esc(p["band"]))
     out.append(header(p["path"], nav))
     out.append('<div class="wrap">')
 

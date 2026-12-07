@@ -327,3 +327,5 @@ article .toc strong{color:var(--muted);font-weight:600}
 .plan .for,.plan ul{font-size:.84rem;color:var(--muted)}
 .plan .btn{font-size:1.05rem}
 .plan .price span:not(.amt){letter-spacing:0;margin-left:4px}
+
+.topband{margin:0;padding:6px 16px;text-align:center;font-size:.8125rem;line-height:1.3;color:var(--text);background:var(--panel);border-bottom:1px solid var(--line)}
