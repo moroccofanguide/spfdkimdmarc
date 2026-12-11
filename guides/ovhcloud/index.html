@@ -12,6 +12,7 @@
 <meta property="og:description" content="OVHcloud MX Plan, Email Pro and Exchange: the mx.ovh.com SPF include, enabling DKIM, the CNAME records and DMARC.">
 <meta property="og:url" content="https://spfdkimdmarc.com/guides/ovhcloud/">
 <meta property="og:site_name" content="spfdkimdmarc.com">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=be1f28ff">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1cea9dfa">
@@ -19,15 +20,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=926f34ea">
+<link rel="stylesheet" href="/assets/style.css?v=86677fca">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spfdkimdmarc.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://spfdkimdmarc.com/guides/"},{"@type":"ListItem","position":3,"name":"OVHcloud","item":"https://spfdkimdmarc.com/guides/ovhcloud/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SPF, DKIM and DMARC for OVHcloud email","description":"OVHcloud MX Plan, Email Pro and Exchange: the mx.ovh.com SPF include, enabling DKIM, the CNAME records and DMARC.","url":"https://spfdkimdmarc.com/guides/ovhcloud/","datePublished":"2026-10-18","dateModified":"2026-10-21","inLanguage":"en","author":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/about/"},"publisher":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/","logo":{"@type":"ImageObject","url":"https://spfdkimdmarc.com/assets/apple-touch-icon.png?v=1cea9dfa"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is DKIM configured automatically at OVHcloud?","acceptedAnswer":{"@type":"Answer","text":"When the domain's DNS zone is managed in the same OVHcloud account as the email service, OVHcloud proposes and performs the DKIM configuration by default. If your DNS is elsewhere, you add the two CNAME records yourself."}},{"@type":"Question","name":"Which SPF include covers Private Exchange?","acceptedAnswer":{"@type":"Answer","text":"Private Exchange uses its own server addresses, so OVHcloud documents ip4 and ip6 entries for it instead. Add include:mx.ovh.com only if you also use a shared offer."}},{"@type":"Question","name":"What about mail sent by my OVHcloud web hosting?","acceptedAnswer":{"@type":"Answer","text":"Scripts on a web hosting plan (contact forms, WordPress notifications) do not necessarily use the same servers as your mailboxes. The most reliable fix is to make the website send through an authenticated mailbox over SMTP."}}]}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap bar"><a class="brand" href="/" aria-label="spfdkimdmarc.com home"><img src="/assets/logo.svg?v=be1f28ff" width="32" height="32" alt=""><span class="wm"><span class="wm-a">spf</span><span class="wm-b">dkim</span><span class="wm-a">dmarc</span><span class="wm-c">.com</span></span></a><nav class="desk" aria-label="Main"><ul><li><a href="/">Checker</a></li><li><a href="/spf/">SPF</a></li><li><a href="/dkim/">DKIM</a></li><li><a href="/dmarc/">DMARC</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a class="nav-cta" href="/setup-service/">Setup from 49 € / $49</a></li></ul></nav><details class="mnav"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></summary><nav class="mpanel" aria-label="Mobile"><div class="grp"><p>Tools</p><a href="/#check">Check a domain</a><a href="/#h-spf">SPF record generator</a><a href="/#h-dkim">DKIM checker</a><a href="/#h-dmarc">DMARC record generator</a></div><div class="grp"><p>Learn</p><a href="/spf/">SPF explained</a><a href="/dkim/">DKIM explained</a><a href="/dmarc/">DMARC explained</a></div><div class="grp"><p>Provider guides</p><a href="/guides/google-workspace/">Google Workspace</a><a href="/guides/microsoft-365/">Microsoft 365</a><a href="/guides/zoho-mail/">Zoho Mail</a><a href="/guides/ovhcloud/" aria-current="page">OVHcloud</a><a href="/guides/">All guides</a></div><div class="grp"><p>Need help?</p><a href="/setup-service/">Done-for-you setup, from 49 € / $49</a></div></nav></details></div></header>
 <div class="wrap">
+<main id="main">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / OVHcloud</p>
 <article>
 <h1>SPF, DKIM and DMARC for OVHcloud email</h1>
@@ -88,7 +91,7 @@ ovhmo3456789-selector2._domainkey  CNAME  ovhmo3456789-selector2._domainkey.1234
 <div class="cta">
   <p><strong>Check your domain now.</strong> See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? <a href="/setup-service/">Get a free audit: we set it up from 49 € / $49 per domain</a>.</p>
   <form class="row" action="/" method="get">
-    <input type="text" name="d" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
+    <input type="text" name="d" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
     <button type="submit">See my records</button>
   </form>
 </div>
@@ -104,6 +107,7 @@ ovhmo3456789-selector2._domainkey  CNAME  ovhmo3456789-selector2._domainkey.1234
 <a class="card" href="/dkim/"><strong>DKIM explained: selectors, keys and how to check them</strong><span>Selectors, key length, TXT vs CNAME and common failures.</span></a>
 </div></section>
 </article>
+</main>
 <footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Email help@spfdkimdmarc.com</a></div><p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>
 </div>
 <nav class="tabbar" aria-label="Sections"><i class="pill" aria-hidden="true"></i><a href="/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Checker</span></a><a href="/spf/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>SPF</span></a><a href="/dkim/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3.5M20 12v2.5"/></svg><span>DKIM</span></a><a href="/dmarc/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>DMARC</span></a><a href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 8.5h6M8 12h6"/></svg><span>Guides</span></a></nav>

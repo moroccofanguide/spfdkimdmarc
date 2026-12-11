@@ -21,7 +21,7 @@ NAV = [("/", "Checker"), ("/spf/", "SPF"), ("/dkim/", "DKIM"), ("/dmarc/", "DMAR
 CTA = """<div class="cta">
   <p><strong>Check your domain now.</strong> See your current SPF, DKIM and DMARC records and get the exact entries to fix them. Rather not touch DNS? <a href="/setup-service/">Get a free audit: we set it up from 49 € / $49 per domain</a>.</p>
   <form class="row" action="/" method="get">
-    <input type="text" name="d" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
+    <input type="text" name="d" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" aria-label="Domain name">
     <button type="submit">See my records</button>
   </form>
 </div>"""
@@ -170,6 +170,7 @@ def render(p, by_path):
     out.append('<meta property="og:description" content="%s">' % esc(p["description"]))
     out.append('<meta property="og:url" content="%s">' % url)
     out.append('<meta property="og:site_name" content="%s">' % NAME)
+    out.append('<meta name="color-scheme" content="light dark">')
     out.append('<meta name="theme-color" content="#0f172a">')
     out.append('<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">')
     out.append('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">')
@@ -181,10 +182,12 @@ def render(p, by_path):
     out.extend(jsonld(o) for o in ld)
     out.append('<script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>')
     out.append("</head>\n<body>")
+    out.append('<a class="skip" href="#main">Skip to main content</a>')
     if p.get("band"):
         out.append('<p class="topband">%s</p>' % esc(p["band"]))
     out.append(header(p["path"], nav))
     out.append('<div class="wrap">')
+    out.append('<main id="main">')
 
     if p["type"] == "home":
         out.append(body)
@@ -217,6 +220,7 @@ def render(p, by_path):
             out.append("</div></section>")
         out.append("</article>")
 
+    out.append('</main>')
     out.append('<footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Email help@spfdkimdmarc.com</a></div>'
                '<p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>')
     out.append("</div>")

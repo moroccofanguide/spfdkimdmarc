@@ -8,10 +8,10 @@
   <h2 id="h-check"><span class="step">1</span>Check your domain</h2>
   <form id="f-check" class="row">
     <label class="flab" for="domain">Domain name</label>
-    <input id="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com">
+    <input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" aria-describedby="h-domain">
     <button id="b-check" type="submit">See my records</button>
   </form>
-  <p class="hint after">Enter your domain to read its MX, SPF and DMARC records, then get the exact DNS entries to fix them. Everything runs in your browser: nothing is stored.</p>
+  <p class="hint after" id="h-domain">Enter your domain to read its MX, SPF and DMARC records, then get the exact DNS entries to fix them. Everything runs in your browser: nothing is stored.</p>
   <div id="r-check" aria-live="polite"></div>
 </section>
 
@@ -19,9 +19,9 @@
   <h2 id="h-spf"><span class="step">2</span>Generate your SPF record</h2>
   <p class="hint">Tick every service that sends email with your domain in the From address. Detected providers are pre-selected after a check.</p>
   <div class="grid" id="providers"></div>
-  <div class="field"><span>Other services (optional)</span><input id="extra-inc" type="text" spellcheck="false" placeholder="include:sendgrid.net, include:mailgun.org"></div>
-  <div class="field"><span>Your own servers' IPs (optional)</span><input id="extra-ip" type="text" spellcheck="false" placeholder="203.0.113.10, 2001:db8::1"></div>
-  <div class="field"><span>Policy for everything else</span>
+  <div class="field"><label for="extra-inc">Other services (optional)</label><input id="extra-inc" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="include:sendgrid.net, include:mailgun.org"></div>
+  <div class="field"><label for="extra-ip">Your own servers' IPs (optional)</label><input id="extra-ip" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="203.0.113.10, 2001:db8::1"></div>
+  <div class="field"><label for="spf-all">Policy for everything else</label>
     <select id="spf-all"><option value="~all">~all (soft fail, recommended to start)</option><option value="-all">-all (hard fail, once everything is listed)</option></select>
   </div>
   <div id="r-spf"></div>
@@ -33,7 +33,7 @@
   <div id="dkim-help"></div>
   <form id="f-dkim" class="row" style="margin-top:10px">
     <label class="flab" for="selector">DKIM selector</label>
-    <input id="selector" type="text" spellcheck="false" placeholder="e.g. google or selector1">
+    <input id="selector" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. google or selector1">
     <button id="b-dkim" type="submit">Check my DKIM key</button>
   </form>
   <div id="r-dkim" aria-live="polite"></div>
@@ -42,10 +42,10 @@
 <section class="panel" aria-labelledby="h-dmarc">
   <h2 id="h-dmarc"><span class="step">4</span>Generate your DMARC record</h2>
   <p class="hint">Start with <code>p=none</code> to monitor, then move to <code>quarantine</code> and <code>reject</code> once SPF and DKIM pass for all your senders.</p>
-  <div class="field"><span>Policy</span>
+  <div class="field"><label for="dm-p">Policy</label>
     <select id="dm-p"><option value="none">none (monitor only)</option><option value="quarantine">quarantine (send to spam)</option><option value="reject">reject (block)</option></select>
   </div>
-  <div class="field"><span>Where to send aggregate reports (optional)</span><input id="dm-rua" type="text" spellcheck="false" placeholder="dmarc-reports@example.com"></div>
+  <div class="field"><label for="dm-rua">Where to send aggregate reports (optional)</label><input id="dm-rua" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="dmarc-reports@example.com"></div>
   <div id="r-dmarc"></div>
 </section>
 

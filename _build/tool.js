@@ -54,10 +54,14 @@ function record(type, host, value, id){
 var SKEL = '<div class="skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
 (function(){
   var d = $("domain"), f = $("f-check");
-  function v(){ var x = d.value.trim(); var ok = !x || /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(x); d.setAttribute("aria-invalid", ok ? "false" : "true"); f.classList.toggle("bad", !ok); }
-  d.addEventListener("input", v);
+  function v(){ var x = d.value.trim(); var ok = !x || /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(x); d.setAttribute("aria-invalid", ok ? "false" : "true"); f.classList.toggle("bad", !ok); return ok; }
+  /* Show an error when the user leaves the field, clear it as soon as the value is valid (no error while typing). */
+  d.addEventListener("blur", v);
+  d.addEventListener("input", function(){ if (d.getAttribute("aria-invalid") === "true") v(); });
   var s = $("selector");
-  s.addEventListener("input", function(){ var ok = !s.value.trim() || /^[a-z0-9._-]+$/i.test(s.value.trim()); s.setAttribute("aria-invalid", ok ? "false" : "true"); });
+  function vs(){ var ok = !s.value.trim() || /^[a-z0-9._-]+$/i.test(s.value.trim()); s.setAttribute("aria-invalid", ok ? "false" : "true"); return ok; }
+  s.addEventListener("blur", vs);
+  s.addEventListener("input", function(){ if (s.getAttribute("aria-invalid") === "true") vs(); });
 })();
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-copy]"); if(!b) return;
@@ -130,7 +134,7 @@ function renderDmarc(){
 $("f-check").addEventListener("submit", async function(e){
   e.preventDefault();
   var d = cleanDomain($("domain").value);
-  if (!d){ $("r-check").innerHTML = status("bad","Enter a valid domain","For example: example.com"); return; }
+  if (!d){ $("r-check").innerHTML = status("bad","Enter a valid domain","For example: example.com"); $("domain").setAttribute("aria-invalid","true"); $("domain").focus(); return; }
   $("domain").value = d;
   var b = $("b-check"); b.disabled = true; b.textContent = "Checking…"; $("r-check").innerHTML = SKEL;
   try {
@@ -187,7 +191,7 @@ $("f-dkim").addEventListener("submit", async function(e){
   var d = cleanDomain($("domain").value);
   var sel = ($("selector").value||"").trim().toLowerCase().replace(/\._domainkey.*$/,"");
   if (!d){ $("r-dkim").innerHTML = status("bad","Enter your domain in step 1 first",""); return; }
-  if (!/^[a-z0-9._-]+$/.test(sel)){ $("r-dkim").innerHTML = status("bad","Enter a DKIM selector","Your provider shows it in its DKIM settings, for example google or selector1."); return; }
+  if (!/^[a-z0-9._-]+$/.test(sel)){ $("r-dkim").innerHTML = status("bad","Enter a DKIM selector","Your provider shows it in its DKIM settings, for example google or selector1."); $("selector").setAttribute("aria-invalid","true"); $("selector").focus(); return; }
   var b = $("b-dkim"); b.disabled = true; b.textContent = "Checking…"; $("r-dkim").innerHTML = SKEL;
   var name = sel+"._domainkey."+d;
   try {
