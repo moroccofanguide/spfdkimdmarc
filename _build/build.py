@@ -181,6 +181,8 @@ def render(p, by_path):
     out.append('<link rel="stylesheet" href="/assets/style.css?v=%s">' % CSS_VER)
     out.extend(jsonld(o) for o in ld)
     out.append('<script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>')
+    # Visites venues de DuckDuckGo : un appel a un fichier vide, compte dans les statistiques Cloudflare
+    out.append('<script>if(/^https:\\/\\/([a-z]+\\.)?duckduckgo\\.com\\//.test(document.referrer))fetch("/assets/ref-duckduckgo.txt",{cache:"no-store"})</script>')
     out.append("</head>\n<body>")
     out.append('<a class="skip" href="#main">Skip to main content</a>')
     if p.get("band"):

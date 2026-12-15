@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/style.css?v=86677fca">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spfdkimdmarc.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://spfdkimdmarc.com/privacy/"}]}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>
+<script>if(/^https:\/\/([a-z]+\.)?duckduckgo\.com\//.test(document.referrer))fetch("/assets/ref-duckduckgo.txt",{cache:"no-store"})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -43,6 +44,7 @@
 <p>Since 2026-10-23, AI assistants can run the same checks through our MCP endpoint (<code>https://spfdkimdmarc.com/mcp</code>) or, on the home page, through the browser's WebMCP interface. On the MCP endpoint, the assistant sends us the domain (and DKIM selector) to check; our server, a Cloudflare Worker, queries the same public DNS-over-HTTPS resolvers and returns the result. We do not store these requests or their results, and we do not log them. Cloudflare processes them as our host (see Hosting). WebMCP checks run in your browser, like the regular checker.</p>
 <h2>Visit statistics</h2>
 <p>Since 2026-10-22 the site uses <a href="https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics" rel="noopener">Ahrefs Web Analytics</a> to count visits. According to Ahrefs, it sets no cookie, does not store IP addresses and does not track a visitor from one day to the next. It records the pages viewed, the referring site, your country, your browser and your device type.</p>
+<p>When you arrive from DuckDuckGo, your browser also requests one empty file on this site, so we can count those visits in our Cloudflare statistics. It sends no cookie and no search terms.</p>
 <h2>Hosting</h2>
 <p>The site is static and hosted on GitHub Pages, behind Cloudflare. As with any website, these providers may process technical data such as your IP address in their server logs to deliver and protect the site.</p>
 <h2>Changes</h2>

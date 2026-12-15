@@ -27,6 +27,8 @@ Since 2026-10-23, AI assistants can run the same checks through our MCP endpoint
 
 Since 2026-10-22 the site uses [Ahrefs Web Analytics](https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics) to count visits. According to Ahrefs, it sets no cookie, does not store IP addresses and does not track a visitor from one day to the next. It records the pages viewed, the referring site, your country, your browser and your device type.
 
+When you arrive from DuckDuckGo, your browser also requests one empty file on this site, so we can count those visits in our Cloudflare statistics. It sends no cookie and no search terms.
+
 ## Hosting
 
 The site is static and hosted on GitHub Pages, behind Cloudflare. As with any website, these providers may process technical data such as your IP address in their server logs to deliver and protect the site.
