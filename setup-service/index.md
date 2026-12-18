@@ -41,6 +41,8 @@ For domains with several services sending email.
 
 Prices excluding any taxes. Several domains? Ask for a quote.
 
+Want to order and pay online right away? Our [emails-going-to-spam fix is on ComeUp](https://comeup.com/fr/service/568364/trouver-pourquoi-vos-e-mails-arrivent-en-spam-et-corriger-votre-domaine), a French freelance marketplace (page in French).
+
 ## How it works
 
 1. **Send your domain.** Use one of the email buttons above, or write to [help@spfdkimdmarc.com](mailto:help@spfdkimdmarc.com) with your domain and the services that send your email.
