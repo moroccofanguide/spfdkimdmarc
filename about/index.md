@@ -3,7 +3,7 @@
 > Who runs spfdkimdmarc.com, how the checker works and where the provider values come from.
 
 URL: https://spfdkimdmarc.com/about/  
-Updated: 2026-10-21
+Updated: 2026-12-18
 
 spfdkimdmarc.com is a free tool to check and fix the three DNS records that decide whether your email is trusted: SPF, DKIM and DMARC.
 
@@ -17,11 +17,11 @@ The checker runs entirely in your browser. It reads your public DNS records thro
 
 ## Where the values come from
 
-Every provider value (SPF includes, DKIM selectors, console paths) is taken from that provider's official documentation, linked at the bottom of each guide. Providers change their interfaces from time to time: if something on this site no longer matches what you see, trust your provider's admin console.
+Provider values (SPF includes, DKIM selectors, console paths) come from that provider's documentation, linked at the bottom of each guide. Some troubleshooting advice comes from general practice rather than from those pages. Providers change their interfaces from time to time: if something on this site no longer matches what you see, trust your provider's admin console.
 
 ## How the guides are written
 
-I use research and AI tools to draft faster, then every value is checked against the provider's official documentation and the relevant RFCs before publication. Every page lists the documentation it relies on and shows the date of its last update.
+I use research and AI tools to draft faster, then check the provider values against the documentation and the relevant RFCs. Mistakes can still slip through: on 18 December 2026 I corrected the Zoho SPF include, the OVHcloud regional include and DKIM menu paths, and two DMARC tag descriptions. Every page lists the documentation it relies on and shows the date of its last update.
 
 When a provider changes its interface or its recommended values, I update the page and its date. If you spot something out of date, write to me at [help@spfdkimdmarc.com](mailto:help@spfdkimdmarc.com).
 

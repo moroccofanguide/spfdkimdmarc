@@ -1,11 +1,11 @@
 # SPF, DKIM and DMARC for OVHcloud email
 
-> OVHcloud MX Plan, Email Pro and Exchange: the mx.ovh.com SPF include, enabling DKIM, the CNAME records and DMARC.
+> OVHcloud MX Plan, Email Pro and Exchange: the SPF include for your region, enabling DKIM, the CNAME records and DMARC.
 
 URL: https://spfdkimdmarc.com/guides/ovhcloud/  
-Updated: 2026-10-21
+Updated: 2026-12-18
 
-OVHcloud offers several email services on the same domain: MX Plan (included with web hosting), Email Pro, Hosted Exchange and Private Exchange. SPF uses one include for the shared offers, and DKIM is enabled from the Control Panel. The details below follow the OVHcloud documentation.
+OVHcloud offers several email services on the same domain: MX Plan (included with web hosting), Email Pro, Hosted Exchange and Private Exchange. SPF uses one include per region for the shared offers, and DKIM is enabled from the Control Panel. The details below follow the OVHcloud documentation.
 
 **On this page**
 
@@ -16,13 +16,19 @@ OVHcloud offers several email services on the same domain: MX Plan (included wit
 
 ## 1. . SPF
 
-For MX Plan, Email Pro and Hosted Exchange, OVHcloud uses:
+For MX Plan, Email Pro (Europe / Africa only) and Hosted Exchange, the include depends on your region. Europe and Africa:
 
 ```
 v=spf1 include:mx.ovh.com ~all
 ```
 
-In the OVHcloud DNS zone editor, the SPF form has an option to include OVHcloud email servers that produces exactly this record. OVHcloud strongly recommends `-all` once you are certain every legitimate sender is listed.
+Canada, Americas and Asia-Pacific:
+
+```
+v=spf1 include:mx.ovh.ca ~all
+```
+
+In the OVHcloud DNS zone editor, the SPF form ticks `include:mx.ovh.com` by default. Outside Europe and Africa, untick it and add `mx.ovh.ca` in the field for additional servers. OVHcloud strongly recommends `-all` once you are certain every legitimate sender is listed.
 
 Private Exchange does not use the shared servers: its record lists the server's own addresses with `ip4:` and `ip6:`, as shown in your Exchange service.
 
@@ -30,19 +36,26 @@ If your domain also has Google Workspace or another provider, merge everything i
 
 ## 2. . DKIM
 
-OVHcloud supports DKIM on MX Plan, Email Pro, Exchange, Private Exchange and Zimbra. When the DNS zone is managed in the same OVHcloud Control Panel, the DKIM configuration is proposed and done by default. Otherwise, enable it as follows.
+OVHcloud supports DKIM on MX Plan, Email Pro, Exchange, Private Exchange and Zimbra. When the DNS zone is managed in the same OVHcloud account, automatic DKIM configuration is proposed and performed by default. Otherwise, enable it as follows. OVHcloud documents MX Plan, Email Pro and Zimbra for Europe / Africa, and Exchange also for Canada / Americas.
 
 ### MX Plan
 
-1. In the OVHcloud Control Panel, go to **Web Cloud > Domain names** and select the domain.
-2. In the **General information** tab, click the red **DKIM** badge, then **Validate**.
+1. In the OVHcloud Control Panel, open the **MX Plan** page and choose your domain.
+2. In the **Overview** tab, under **Domain to configure**, click the red **DKIM** indicator.
+3. If the status is **Not configured**, click **Configure DKIM**. Publish the two CNAME records shown under **Expected records**.
+4. Once they have propagated, click **Check again**, or **Enable DKIM** if the status is **Disabled**.
 
 ### Email Pro and Exchange
 
-1. Open your Email Pro service, or **Microsoft > Exchange** and your service.
-2. Open the **Associated domains** tab, click the red **DKIM** badge for your domain, then **Validate**.
+1. Open the **Exchange** page and choose your platform (Email Pro platforms are listed there too, with the offer type **Email Pro**).
+2. In the **Associated domains** tab, click the **DKIM** indicator in the **Diagnostic** column.
+3. Depending on the status, click **Configure DKIM** or **Enable DKIM**.
 
-For Zimbra, the DKIM steps are under **Zimbra Mail > Domain**, then the menu next to the domain, **Diagnostics > DKIM**.
+### Zimbra
+
+1. Open the **Zimbra** page, choose your platform, then the **Associated domains** tab.
+2. In the **Diagnostic** column, click the **DKIM** indicator and publish or correct the two CNAME records shown under **Expected records**.
+3. Once they have propagated, click **Check again**.
 
 ### The records
 
@@ -72,9 +85,9 @@ In the OVHcloud DNS zone, add it as a TXT record on the `_dmarc` subdomain. Then
 
 ### Website mail fails SPF
 
-Contact forms and CMS notifications sent with PHP `mail()` from a web hosting plan may not leave through the servers covered by `mx.ovh.com`. Configure the website (an SMTP plugin for WordPress, the mailer settings in PrestaShop or Laravel) to send through an authenticated mailbox instead.
+Contact forms and CMS notifications sent with PHP `mail()` from a web hosting plan may not leave through the servers covered by the OVHcloud include. Configure the website (an SMTP plugin for WordPress, the mailer settings in PrestaShop or Laravel) to send through an authenticated mailbox instead.
 
-### The DKIM badge stays red
+### The DKIM indicator stays red
 
 If the DNS zone is not at OVHcloud, the CNAMEs must be added manually at your DNS host. With Cloudflare, keep them in DNS-only mode, not proxied.
 
@@ -90,7 +103,7 @@ When the domain's DNS zone is managed in the same OVHcloud account as the email 
 
 ### Which SPF include covers Private Exchange?
 
-Private Exchange uses its own server addresses, so OVHcloud documents ip4 and ip6 entries for it instead. Add include:mx.ovh.com only if you also use a shared offer.
+Private Exchange uses its own server addresses, so OVHcloud documents ip4 and ip6 entries for it instead. If you also use a shared offer, add include:mx.ovh.com (Europe) or include:mx.ovh.ca (Canada, Americas).
 
 ### What about mail sent by my OVHcloud web hosting?
 

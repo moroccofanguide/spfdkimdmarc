@@ -3,7 +3,7 @@
 > How an SPF record works, what each mechanism means, ready-to-use examples, why you can only have one record, and how to stay under the 10 DNS lookup limit.
 
 URL: https://spfdkimdmarc.com/spf/  
-Updated: 2026-10-21
+Updated: 2026-12-18
 
 SPF (Sender Policy Framework) is a TXT record on your domain that lists the servers allowed to send email for it. When a message arrives, the receiving server looks up that record and checks whether the connecting IP address is on the list. It is the oldest and simplest of the three checks, and also the easiest to break.
 
@@ -61,14 +61,26 @@ v=spf1 include:spf.protection.outlook.com -all
 ### Zoho Mail only
 
 ```
-v=spf1 include:zohomail.com ~all
+v=spf1 include:zoho.com ~all
 ```
 
+With several Zoho services, Zoho documents `include:one.zoho.com`. Check the value for your data center in the Admin Console.
+
 ### OVHcloud email (MX Plan, Email Pro, Exchange)
+
+Europe and Africa:
 
 ```
 v=spf1 include:mx.ovh.com ~all
 ```
+
+Canada, Americas and Asia-Pacific (Email Pro is Europe and Africa only):
+
+```
+v=spf1 include:mx.ovh.ca ~all
+```
+
+Private Exchange uses your server's own `ip4:` and `ip6:` addresses.
 
 ### Google Workspace plus your own web server
 

@@ -1,9 +1,9 @@
 # SPF, DKIM and DMARC for Zoho Mail
 
-> Set up SPF, DKIM and DMARC for Zoho Mail: the zohomail.com SPF include, adding and verifying a DKIM selector in the Zoho Admin Console, and a DMARC record.
+> Set up SPF, DKIM and DMARC for Zoho Mail: the zoho.com SPF include, adding and verifying a DKIM selector in the Zoho Admin Console, and a DMARC record.
 
 URL: https://spfdkimdmarc.com/guides/zoho-mail/  
-Updated: 2026-10-18
+Updated: 2026-12-18
 
 Zoho Mail asks you to create your own DKIM selector in the Admin Console, then verify and enable it. SPF is a single include. The steps and values below follow Zoho's help pages.
 
@@ -19,15 +19,15 @@ Zoho Mail asks you to create your own DKIM selector in the Admin Console, then v
 For a domain that sends only through Zoho Mail, publish on the domain itself:
 
 ```
-v=spf1 include:zohomail.com ~all
+v=spf1 include:zoho.com ~all
 ```
 
-Zoho's own examples show both `~all` and `-all`. If several Zoho products send mail for your domain (Zoho CRM, Desk, Campaigns), Zoho documents `include:one.zoho.com` instead. Accounts hosted in another Zoho data center (EU, India, Australia and others) should confirm the value shown in the SPF section of their Admin Console.
+Zoho's help page gives `include:zoho.com` with `-all` and also allows `~all`, the softer choice while you are still listing your senders. If you use several Zoho services, Zoho documents `include:one.zoho.com` instead. Values can differ with the data center that hosts your account: confirm the one shown in your Admin Console.
 
 Add your other senders to the same record, for example a web server:
 
 ```
-v=spf1 ip4:203.0.113.10 include:zohomail.com ~all
+v=spf1 ip4:203.0.113.10 include:zoho.com ~all
 ```
 
 ## 2. . DKIM
@@ -37,7 +37,7 @@ v=spf1 ip4:203.0.113.10 include:zohomail.com ~all
 1. Sign in to the Zoho Mail Admin Console as an administrator or super administrator.
 2. In the left menu, open **Domains** and select your domain.
 3. Open the **Email Configuration** tab and choose **DKIM**.
-4. Click **Add**, enter a selector name (for example `zoho`) and choose the key length, 1024 or 2048 bits. Use 2048 if your DNS host accepts it.
+4. Click **Add** and enter a selector name (for example `zoho`). If a key length is offered, choose 2048 bits when your DNS host accepts it.
 5. Zoho displays the TXT value to publish.
 
 ### Publish the record
@@ -86,7 +86,7 @@ Sources: Zoho Mail Help, [SPF configuration](https://www.zoho.com/mail/help/admi
 
 ### Which SPF include should I use for Zoho?
 
-Zoho documents include:zohomail.com for Zoho Mail alone, and include:one.zoho.com if several Zoho services send email for your domain. Check the SPF section of your Admin Console for the value matching your data center.
+Zoho documents include:zoho.com, and include:one.zoho.com if you use several Zoho services. Values can differ by data center, so confirm the one shown in your Admin Console.
 
 ### Why can't I enable DKIM in Zoho?
 

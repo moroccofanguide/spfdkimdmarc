@@ -1,4 +1,4 @@
-{"path": "/spf/", "type": "article", "title": "SPF record: syntax, examples and the 10-lookup limit", "seo_title": "SPF Record Explained: Syntax, Examples, 10-Lookup Limit", "description": "How an SPF record works, what each mechanism means, ready-to-use examples, why you can only have one record, and how to stay under the 10 DNS lookup limit.", "crumb": "SPF", "short": "Syntax, examples, ~all vs -all and the 10-lookup limit.", "published": "2026-10-18", "updated": "2026-10-21", "related": ["/dkim/", "/dmarc/", "/guides/google-workspace/"], "faq": [["Does SPF protect the From address people see?", "Not on its own. SPF checks the envelope sender (the Return-Path), which users never see. DMARC is what links the SPF result to the visible From domain."], ["Is there a maximum length for an SPF record?", "A single TXT string is limited to 255 characters, but a record can be split into several strings that receivers join together. Most DNS panels do this for you. Keeping the record short also keeps DNS responses small."], ["Do subdomains inherit the SPF record?", "No. SPF is checked on the exact domain used in the envelope sender. If a service sends from news.example.com, that subdomain needs its own record."], ["What does SPF PermError mean?", "The record could not be evaluated: usually two SPF records on the same domain, more than 10 DNS lookups, or a syntax error. Receivers treat it as a failure."]]}
+{"path": "/spf/", "type": "article", "title": "SPF record: syntax, examples and the 10-lookup limit", "seo_title": "SPF Record Explained: Syntax, Examples, 10-Lookup Limit", "description": "How an SPF record works, what each mechanism means, ready-to-use examples, why you can only have one record, and how to stay under the 10 DNS lookup limit.", "crumb": "SPF", "short": "Syntax, examples, ~all vs -all and the 10-lookup limit.", "published": "2026-10-18", "updated": "2026-12-18", "related": ["/dkim/", "/dmarc/", "/guides/google-workspace/"], "faq": [["Does SPF protect the From address people see?", "Not on its own. SPF checks the envelope sender (the Return-Path), which users never see. DMARC is what links the SPF result to the visible From domain."], ["Is there a maximum length for an SPF record?", "A single TXT string is limited to 255 characters, but a record can be split into several strings that receivers join together. Most DNS panels do this for you. Keeping the record short also keeps DNS responses small."], ["Do subdomains inherit the SPF record?", "No. SPF is checked on the exact domain used in the envelope sender. If a service sends from news.example.com, that subdomain needs its own record."], ["What does SPF PermError mean?", "The record could not be evaluated: usually two SPF records on the same domain, more than 10 DNS lookups, or a syntax error. Receivers treat it as a failure."]]}
 <p>SPF (Sender Policy Framework) is a TXT record on your domain that lists the servers allowed to send email for it. When a message arrives, the receiving server looks up that record and checks whether the connecting IP address is on the list. It is the oldest and simplest of the three checks, and also the easiest to break.</p>
 
 <div class="toc"><strong>On this page</strong><ol>
@@ -38,9 +38,14 @@
 <h3>Microsoft 365 only</h3>
 <pre><code>v=spf1 include:spf.protection.outlook.com -all</code></pre>
 <h3>Zoho Mail only</h3>
-<pre><code>v=spf1 include:zohomail.com ~all</code></pre>
+<pre><code>v=spf1 include:zoho.com ~all</code></pre>
+<p>With several Zoho services, Zoho documents <code>include:one.zoho.com</code>. Check the value for your data center in the Admin Console.</p>
 <h3>OVHcloud email (MX Plan, Email Pro, Exchange)</h3>
+<p>Europe and Africa:</p>
 <pre><code>v=spf1 include:mx.ovh.com ~all</code></pre>
+<p>Canada, Americas and Asia-Pacific (Email Pro is Europe and Africa only):</p>
+<pre><code>v=spf1 include:mx.ovh.ca ~all</code></pre>
+<p>Private Exchange uses your server's own <code>ip4:</code> and <code>ip6:</code> addresses.</p>
 <h3>Google Workspace plus your own web server</h3>
 <p>Typical when a website (WordPress, PrestaShop, a Laravel app) sends contact forms or order emails directly from its server:</p>
 <pre><code>v=spf1 include:_spf.google.com ip4:203.0.113.10 ~all</code></pre>

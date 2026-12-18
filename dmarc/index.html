@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=86677fca">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spfdkimdmarc.com/"},{"@type":"ListItem","position":2,"name":"DMARC","item":"https://spfdkimdmarc.com/dmarc/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"DMARC record: policies, reports and a safe rollout","description":"What DMARC does, every tag explained, how alignment works, a safe path from p=none to reject, and what changed with RFC 9989.","url":"https://spfdkimdmarc.com/dmarc/","datePublished":"2026-10-18","dateModified":"2026-10-21","inLanguage":"en","author":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/about/"},"publisher":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/","logo":{"@type":"ImageObject","url":"https://spfdkimdmarc.com/assets/apple-touch-icon.png?v=1cea9dfa"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"DMARC record: policies, reports and a safe rollout","description":"What DMARC does, every tag explained, how alignment works, a safe path from p=none to reject, and what changed with RFC 9989.","url":"https://spfdkimdmarc.com/dmarc/","datePublished":"2026-10-18","dateModified":"2026-12-18","inLanguage":"en","author":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/about/"},"publisher":{"@type":"Organization","name":"spfdkimdmarc.com","url":"https://spfdkimdmarc.com/","logo":{"@type":"ImageObject","url":"https://spfdkimdmarc.com/assets/apple-touch-icon.png?v=1cea9dfa"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is p=none enough?","acceptedAnswer":{"@type":"Answer","text":"It is enough to meet the Gmail and Yahoo bulk sender requirements, but it does not protect your domain: spoofed mail is still delivered. Treat p=none as a monitoring phase, not a final state."}},{"@type":"Question","name":"Will DMARC break my email?","acceptedAnswer":{"@type":"Answer","text":"Not with p=none, which changes nothing about delivery. Problems appear only when you move to quarantine or reject before every legitimate sender passes SPF or DKIM with alignment. Read your reports first."}},{"@type":"Question","name":"Do I need a DMARC record on each subdomain?","acceptedAnswer":{"@type":"Answer","text":"No. Subdomains use the policy of the parent domain unless you set a different one with sp= or publish a record on the subdomain itself."}},{"@type":"Question","name":"Should I still use pct=?","acceptedAnswer":{"@type":"Answer","text":"RFC 9989 removed pct. Some receivers still honor it during the transition, but new records should use t=y for a test phase instead."}}]}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>
 <script>if(/^https:\/\/([a-z]+\.)?duckduckgo\.com\//.test(document.referrer))fetch("/assets/ref-duckduckgo.txt",{cache:"no-store"})</script>
@@ -35,7 +35,7 @@
 <p class="crumbs"><a href="/">Home</a> / DMARC</p>
 <article>
 <h1>DMARC record: policies, reports and a safe rollout</h1>
-<p class="meta">Updated 2026-10-21</p>
+<p class="meta">Updated 2026-12-18</p>
 <p>DMARC (Domain-based Message Authentication, Reporting and Conformance) is the record that makes <a href="/spf/">SPF</a> and <a href="/dkim/">DKIM</a> actually protect your domain. It does three things: it requires the domain that passed SPF or DKIM to match the From address people see, it tells receivers what to do with mail that fails, and it asks them to send you reports.</p>
 
 <div class="toc"><strong>On this page</strong><ol>
@@ -54,11 +54,11 @@
 <thead><tr><th>Tag</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>v=DMARC1</code></td><td>Version. Required, and must come first.</td></tr>
-<tr><td><code>p=</code></td><td>Policy for mail that fails: <code>none</code> (monitor only), <code>quarantine</code> (spam folder) or <code>reject</code> (refuse). Required.</td></tr>
+<tr><td><code>p=</code></td><td>Policy for mail that fails: <code>none</code> (monitor only), <code>quarantine</code> (spam folder) or <code>reject</code> (refuse). Recommended. If it is missing or invalid, receivers act as if it were <code>p=none</code> when the record has a valid <code>rua=</code> address, and otherwise ignore DMARC.</td></tr>
 <tr><td><code>rua=</code></td><td>Where to send daily aggregate reports, as <code>mailto:</code> addresses. Strongly recommended.</td></tr>
 <tr><td><code>ruf=</code></td><td>Where to send per-message failure reports. Few receivers send them, and they can contain personal data.</td></tr>
 <tr><td><code>sp=</code></td><td>Policy for subdomains, if different from <code>p</code>.</td></tr>
-<tr><td><code>np=</code></td><td>Policy for subdomains that do not exist. Added by RFC 9989.</td></tr>
+<tr><td><code>np=</code></td><td>Policy for subdomains that do not exist. Introduced by the experimental RFC 9091 and now part of RFC 9989.</td></tr>
 <tr><td><code>adkim=</code> / <code>aspf=</code></td><td>Alignment mode for DKIM and SPF: <code>r</code> relaxed (default) or <code>s</code> strict.</td></tr>
 <tr><td><code>t=</code></td><td>Test mode. <code>t=y</code> asks receivers to apply the next weaker policy. Added by RFC 9989.</td></tr>
 <tr><td><code>fo=</code></td><td>When failure reports should be generated. Only useful with <code>ruf</code>.</td></tr>

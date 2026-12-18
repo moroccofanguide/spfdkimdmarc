@@ -3,7 +3,7 @@
 > What DMARC does, every tag explained, how alignment works, a safe path from p=none to reject, and what changed with RFC 9989.
 
 URL: https://spfdkimdmarc.com/dmarc/  
-Updated: 2026-10-21
+Updated: 2026-12-18
 
 DMARC (Domain-based Message Authentication, Reporting and Conformance) is the record that makes [SPF](https://spfdkimdmarc.com/spf/) and [DKIM](https://spfdkimdmarc.com/dkim/) actually protect your domain. It does three things: it requires the domain that passed SPF or DKIM to match the From address people see, it tells receivers what to do with mail that fails, and it asks them to send you reports.
 
@@ -27,11 +27,11 @@ _dmarc.example.com  TXT  "v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com
 | Tag | Meaning |
 | --- | --- |
 | `v=DMARC1` | Version. Required, and must come first. |
-| `p=` | Policy for mail that fails: `none` (monitor only), `quarantine` (spam folder) or `reject` (refuse). Required. |
+| `p=` | Policy for mail that fails: `none` (monitor only), `quarantine` (spam folder) or `reject` (refuse). Recommended. If it is missing or invalid, receivers act as if it were `p=none` when the record has a valid `rua=` address, and otherwise ignore DMARC. |
 | `rua=` | Where to send daily aggregate reports, as `mailto:` addresses. Strongly recommended. |
 | `ruf=` | Where to send per-message failure reports. Few receivers send them, and they can contain personal data. |
 | `sp=` | Policy for subdomains, if different from `p`. |
-| `np=` | Policy for subdomains that do not exist. Added by RFC 9989. |
+| `np=` | Policy for subdomains that do not exist. Introduced by the experimental RFC 9091 and now part of RFC 9989. |
 | `adkim=` / `aspf=` | Alignment mode for DKIM and SPF: `r` relaxed (default) or `s` strict. |
 | `t=` | Test mode. `t=y` asks receivers to apply the next weaker policy. Added by RFC 9989. |
 | `fo=` | When failure reports should be generated. Only useful with `ruf`. |

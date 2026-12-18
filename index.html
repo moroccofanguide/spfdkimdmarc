@@ -90,7 +90,7 @@
     <a class="card" href="/dkim/"><strong>DKIM</strong><span>A cryptographic signature added to each message. The public key lives in DNS under a selector.</span></a>
     <a class="card" href="/dmarc/"><strong>DMARC</strong><span>Ties SPF and DKIM to the From address, tells receivers what to do with failures, and sends you reports.</span></a>
   </div>
-  <p>Since February 2024, Gmail and Yahoo require SPF or DKIM from every sender, and SPF, DKIM and a DMARC record from anyone sending more than 5,000 messages a day. Microsoft announced comparable rules for Outlook.com addresses in 2025. Mail that fails these checks is sent to spam or rejected.</p>
+  <p>Since February 2024, Gmail and Yahoo require SPF or DKIM from every sender, and SPF, DKIM and a DMARC record from anyone sending more than 5,000 messages a day. Since May 2025, Outlook.com also requires SPF, DKIM and DMARC (at least p=none) from domains sending more than 5,000 messages a day. Mail that fails these checks is sent to spam or rejected.</p>
 </section>
 
 <section class="panel" aria-labelledby="h-guides">
@@ -126,10 +126,10 @@ var PROVIDERS = [
     dkim:["Google Admin console > Apps > Google Workspace > Gmail > Authenticate email.","Generate a new record (2048-bit if your DNS host accepts it). The default selector is <code>google</code>.","Publish the TXT record shown at <code>google._domainkey</code>, then click Start authentication. <a href=\"/guides/google-workspace/\">Full Google Workspace guide</a>."], selector:"google" },
   { id:"m365", name:"Microsoft 365", include:"include:spf.protection.outlook.com", mx:/mail\.protection\.outlook\.com\.?$/i,
     dkim:["Microsoft Defender portal, in the email authentication settings, DKIM tab.","Publish the two CNAME records it gives you: <code>selector1._domainkey</code> and <code>selector2._domainkey</code>.","Back in the portal, enable DKIM signing for the domain. <a href=\"/guides/microsoft-365/\">Full Microsoft 365 guide</a>."], selector:"selector1" },
-  { id:"zoho", name:"Zoho Mail", include:"include:zohomail.com", mx:/(^|\.)zoho(mail)?\.(com|eu|in|com\.au|jp|ca|sa)\.?$/i,
+  { id:"zoho", name:"Zoho Mail", include:"include:zoho.com", same:/^include:(one\.)?zoho(mail)?\.(com|eu|in|com\.au|jp|ca|sa)$/i, mx:/(^|\.)zoho(mail)?\.(com|eu|in|com\.au|jp|ca|sa)\.?$/i,
     dkim:["Zoho Mail Admin Console > Domains > your domain > Email Configuration > DKIM.","Add a selector, copy the TXT value Zoho generates and publish it at <code>selector._domainkey</code>.","Click Verify in Zoho once the record is live, then enable DKIM. <a href=\"/guides/zoho-mail/\">Full Zoho Mail guide</a>."], selector:"" },
-  { id:"ovh", name:"OVHcloud (MX Plan, Email Pro, Exchange)", include:"include:mx.ovh.com", mx:/(^|\.)ovh\.net\.?$/i,
-    dkim:["MX Plan: Control Panel > Web Cloud > Domain names > your domain > General information, click the red DKIM badge. Email Pro or Exchange: open the service, Associated domains tab, DKIM badge.","If your DNS zone is at OVHcloud, the two CNAME records are added for you. Otherwise publish the two CNAMEs OVHcloud shows (selectors like <code>ovhmo…-selector1</code>).","Activation takes from 30 minutes to 24 hours. <a href=\"/guides/ovhcloud/\">Full OVHcloud guide</a>."], selector:"" }
+  { id:"ovh", name:"OVHcloud (MX Plan, Email Pro, Exchange)", include:"include:mx.ovh.com", same:/^include:mx\.ovh\.(com|ca)$/i, mx:/(^|\.)ovh\.net\.?$/i,
+    dkim:["MX Plan: open the MX Plan page, choose your domain, then in the Overview tab click the red DKIM indicator. Email Pro or Exchange: Exchange page, your platform, Associated domains tab, DKIM indicator in the Diagnostic column.","If your DNS zone is at OVHcloud, the two CNAME records are added for you. Otherwise publish the two CNAMEs OVHcloud shows (selectors like <code>ovhmo…-selector1</code>).","Activation takes from 30 minutes to 24 hours. <a href=\"/guides/ovhcloud/\">Full OVHcloud guide</a>."], selector:"" }
 ];
 var $ = function(id){ return document.getElementById(id); };
 var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); };
@@ -199,7 +199,7 @@ function selected(){ return Array.prototype.slice.call(document.querySelectorAll
 
 function spfMechanisms(){
   var mech = [];
-  selected().forEach(function(id){ var p = PROVIDERS.filter(function(x){return x.id===id;})[0]; if(p) mech.push(p.include); });
+  selected().forEach(function(id){ var p = PROVIDERS.filter(function(x){return x.id===id;})[0]; if(p) mech.push(p.use || p.include); });
   ($("extra-inc").value||"").split(/[\s,;]+/).forEach(function(t){
     t = t.trim(); if(!t) return;
     if (!/^(include:|a\b|mx\b|ip4:|ip6:|exists:)/i.test(t)) t = "include:"+t.replace(/^include:/i,"");
@@ -286,14 +286,16 @@ $("f-check").addEventListener("submit", async function(e){
     if (res[0].Status !== 3) out = '<p class="verdict"><b>'+(todo ? todo+' of 3' : '3 of 3')+'</b><span>'+(todo ? (todo===1?'check needs':'checks need')+' attention' : 'checks passed')+' (MX, SPF, DMARC)</span></p>' + out;
     $("r-check").innerHTML = out;
     var detected = [];
+    var tokens = spfs.length===1 ? spfs[0].toLowerCase().split(/\s+/) : [];
     PROVIDERS.forEach(function(p){
-      var hit = mx.some(function(h){ return p.mx.test(h); }) || spfs.some(function(s){ return s.toLowerCase().indexOf(p.include)>=0; });
+      p.use = tokens.filter(function(t){ return p.same && p.same.test(t); })[0];
+      var hit = !!p.use || mx.some(function(h){ return p.mx.test(h); }) || spfs.some(function(s){ return s.toLowerCase().indexOf(p.include)>=0; });
       if (hit) detected.push(p.id);
     });
     document.querySelectorAll("#providers input").forEach(function(i){ i.checked = detected.indexOf(i.value)>=0; });
     $("extra-inc").value = ""; $("extra-ip").value = ""; $("spf-all").value = "~all";
     if (spfs.length===1){
-      var known = PROVIDERS.map(function(p){return p.include;});
+      var known = PROVIDERS.map(function(p){return p.use || p.include;});
       var extras = spfs[0].split(/\s+/).slice(1).filter(function(t){ return !/^[~+?-]?all$/i.test(t) && known.indexOf(t.toLowerCase())<0 && !/^(ip4|ip6):/i.test(t); });
       var ips = spfs[0].split(/\s+/).filter(function(t){ return /^(ip4|ip6):/i.test(t); }).map(function(t){ return t.slice(4); });
       if (extras.length) $("extra-inc").value = extras.join(" ");
