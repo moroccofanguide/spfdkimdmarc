@@ -90,7 +90,7 @@ def header(path, nav):
             '<a class="brand" href="/" aria-label="%s home"><img src="/assets/logo.svg" width="32" height="32" alt="">'
             '<span class="wm">spfdkimdmarc.com</span></a>'
             '<nav class="desk" aria-label="Main"><ul>%s<li><a href="/setup-service/">Setup service</a></li></ul></nav>'
-            '<details class="mnav"><summary>Menu</summary><nav class="mpanel" aria-label="Mobile">%s</nav></details>'
+            '<details class="mnav"><summary><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary><nav class="mpanel" aria-label="Mobile">%s</nav></details>'
             '</div></header>') % (NAME, nav, groups)
 
 
@@ -204,7 +204,7 @@ def render(p, by_path):
                '<p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>')
     if p["type"] != "home":
         out.append(COPY_JS)
-    out.append("<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});});</script>")
+    out.append("<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(d.open&&e.key==='Escape'){d.open=false;d.querySelector('summary').focus();}});});</script>")
     if p["type"] == "home":
         with open(os.path.join(HERE, "tool.js"), encoding="utf-8") as f:
             out.append("<script>\n" + f.read() + "</script>")
