@@ -5,16 +5,28 @@
 </header>
 
 <section class="panel" id="check" aria-labelledby="h-check">
-  <h2 id="h-check"><span class="step">1</span>Check your domain</h2>
+  <h2 id="h-check" class="vh">Check your domain</h2>
   <form id="f-check" class="row">
     <label class="flab" for="domain">Domain name</label>
     <input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" aria-describedby="h-domain">
     <button id="b-check" type="submit">See my records</button>
   </form>
-  <p class="hint after" id="h-domain">Enter your domain to read its MX, SPF and DMARC records, then get the exact DNS entries to fix them. Everything runs in your browser: nothing is stored.</p>
+  <p class="hint after" id="h-domain">Everything runs in your browser: nothing is stored.</p>
+  <p class="skipcheck"><button type="button" id="b-open">Build records without checking</button></p>
   <div id="r-check" aria-live="polite"></div>
 </section>
 
+<section class="slip" id="example" aria-labelledby="h-ex">
+  <h2 id="h-ex">Example result for example.com</h2>
+  <ul class="marks">
+    <li><svg viewBox="0 0 120 120" aria-hidden="true" class="ok"><circle cx="60" cy="60" r="55" stroke-width="4"/><circle cx="60" cy="60" r="45" stroke-width="1.5"/><text x="60" y="58" class="n">MX</text><text x="60" y="80" class="w">FOUND</text></svg><p><span class="vh">MX found. </span>Mail server listed</p></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true" class="ok"><circle cx="60" cy="60" r="55" stroke-width="4"/><circle cx="60" cy="60" r="45" stroke-width="1.5"/><text x="60" y="58" class="n">SPF</text><text x="60" y="80" class="w">FOUND</text></svg><p><span class="vh">SPF found. </span>One record, ends in ~all</p></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true" class="bad"><circle cx="60" cy="60" r="55" stroke-width="4" stroke-dasharray="9 6"/><circle cx="60" cy="60" r="45" stroke-width="1.5"/><text x="60" y="58" class="n">DMARC</text><text x="60" y="80" class="w">MISSING</text></svg><p><span class="vh">DMARC missing. </span>No instruction for forged mail</p></li>
+  </ul>
+  <div class="rec"><div class="head"><div><span>Type</span> <strong>TXT</strong> &nbsp; <span>Host / Name</span> <strong>_dmarc</strong></div><button class="ghost" type="button" data-copy="c-ex">Copy value</button></div><code id="c-ex">v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com</code></div>
+</section>
+
+<div id="builders">
 <section class="panel" aria-labelledby="h-spf">
   <h2 id="h-spf"><span class="step">2</span>Generate your SPF record</h2>
   <p class="hint">Tick every service that sends email with your domain in the From address. Detected providers are pre-selected after a check.</p>
@@ -31,7 +43,7 @@
   <h2 id="h-dkim"><span class="step">3</span>Set up and verify DKIM</h2>
   <p class="hint">DKIM keys are created by your email provider, not by you. Follow the steps for each service, then check the record is published.</p>
   <div id="dkim-help"></div>
-  <form id="f-dkim" class="row" style="margin-top:10px">
+  <form id="f-dkim" class="row">
     <label class="flab" for="selector">DKIM selector</label>
     <input id="selector" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. google or selector1">
     <button id="b-dkim" type="submit">Check my DKIM key</button>
@@ -48,6 +60,8 @@
   <div class="field"><label for="dm-rua">Where to send aggregate reports (optional)</label><input id="dm-rua" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="dmarc-reports@example.com"></div>
   <div id="r-dmarc"></div>
 </section>
+
+</div>
 
 <section class="panel" aria-labelledby="h-what">
   <h2 id="h-what">What these three records do</h2>

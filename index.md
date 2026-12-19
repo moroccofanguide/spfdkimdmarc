@@ -5,9 +5,25 @@
 URL: https://spfdkimdmarc.com/  
 Updated: 2026-12-18
 
-## 1. Check your domain
+## Check your domain
 
-Enter your domain to read its MX, SPF and DMARC records, then get the exact DNS entries to fix them. Everything runs in your browser: nothing is stored.
+Everything runs in your browser: nothing is stored.
+
+## Example result for example.com
+
+-
+
+MX found. Mail server listed
+
+-
+
+SPF found. One record, ends in ~all
+
+-
+
+DMARC missing. No instruction for forged mail
+
+Type **TXT** Host / Name **_dmarc**`v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com`
 
 ## 2. Generate your SPF record
 

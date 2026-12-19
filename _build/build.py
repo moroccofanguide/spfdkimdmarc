@@ -76,36 +76,10 @@ MENU = [
     ("Need help?", [("/setup-service/", "Done-for-you setup, from 49 € / $49")]),
 ]
 
-BURGER = ('<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/>'
-          '<path class="l3" d="M3 18h18"/></svg>')
-
-
-ICONS = {
-    "/": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
-    "/spf/": '<path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
-    "/dkim/": '<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3.5M20 12v2.5"/>',
-    "/dmarc/": '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
-    "/guides/": '<path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 8.5h6M8 12h6"/>',
-}
-
-
-def tabbar(path):
-    items = []
-    for h, t in NAV:
-        cur = h == path or (h != "/" and path.startswith(h))
-        items.append('<a href="%s"%s><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">%s</svg><span>%s</span></a>'
-                     % (h, ' aria-current="page"' if cur else "", ICONS[h], t))
-    return '<nav class="tabbar" aria-label="Sections"><i class="pill" aria-hidden="true"></i>%s</nav>' % "".join(items)
-
-
-TAB_JS = ("<script>(function(){var n=document.querySelector('.tabbar');if(!n)return;var a=[].slice.call(n.querySelectorAll('a')),"
-          "c=a.findIndex(function(x){return x.hasAttribute('aria-current')}),pl=n.querySelector('.pill');"
-          "function put(i){var el=a[i];if(!el||!pl)return;pl.style.width=el.offsetWidth+'px';pl.style.transform='translateX('+el.offsetLeft+'px)';}"
-          "var prev=-1;try{prev=parseInt(sessionStorage.getItem('tab'),10);}catch(e){}"
-          "if(c<0){pl.style.opacity=0;return;}"
-          "if(prev>=0&&prev!==c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){pl.style.transition='none';put(prev);pl.offsetWidth;pl.style.transition='';}"
-          "requestAnimationFrame(function(){put(c);});try{sessionStorage.setItem('tab',c);}catch(e){}"
-          "addEventListener('resize',function(){pl.style.transition='none';put(c);});})();</script>")
+# bouton de copie sur chaque bloc de commandes des pages de texte
+COPY_JS = ("<script>document.querySelectorAll('article pre').forEach(function(p){var t=p.textContent,b=document.createElement('button'),w=document.createElement('div');"
+           "w.className='cmd';b.type='button';b.textContent='Copy';p.parentNode.insertBefore(w,p);w.appendChild(p);w.appendChild(b);"
+           "b.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1200);});});});</script>")
 
 
 def header(path, nav):
@@ -114,10 +88,10 @@ def header(path, nav):
         for g, items in MENU)
     return ('<header class="site"><div class="wrap bar">'
             '<a class="brand" href="/" aria-label="%s home"><img src="/assets/logo.svg" width="32" height="32" alt="">'
-            '<span class="wm"><span class="wm-a">spf</span><span class="wm-b">dkim</span><span class="wm-a">dmarc</span><span class="wm-c">.com</span></span></a>'
-            '<nav class="desk" aria-label="Main"><ul>%s<li><a class="nav-cta" href="/setup-service/">Setup from 49 € / $49</a></li></ul></nav>'
-            '<details class="mnav"><summary aria-label="Menu">%s</summary><nav class="mpanel" aria-label="Mobile">%s</nav></details>'
-            '</div></header>') % (NAME, nav, BURGER, groups)
+            '<span class="wm">spfdkimdmarc.com</span></a>'
+            '<nav class="desk" aria-label="Main"><ul>%s<li><a href="/setup-service/">Setup service</a></li></ul></nav>'
+            '<details class="mnav"><summary>Menu</summary><nav class="mpanel" aria-label="Mobile">%s</nav></details>'
+            '</div></header>') % (NAME, nav, groups)
 
 
 def render(p, by_path):
@@ -171,22 +145,24 @@ def render(p, by_path):
     out.append('<meta property="og:url" content="%s">' % url)
     out.append('<meta property="og:site_name" content="%s">' % NAME)
     out.append('<meta name="color-scheme" content="light dark">')
-    out.append('<meta name="theme-color" content="#0f172a">')
+    out.append('<meta name="theme-color" content="#e9edf1">')
     out.append('<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">')
     out.append('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">')
     out.append('<meta property="og:image" content="%s/assets/og.png">' % SITE)
     out.append('<meta property="og:image:width" content="1200">')
     out.append('<meta property="og:image:height" content="630">')
     out.append('<meta name="twitter:card" content="summary_large_image">')
+    for f in ("bricolage-grotesque-latin-700-normal", "source-serif-4-latin-400-normal"):
+        out.append('<link rel="preload" href="/assets/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>' % f)
     out.append('<link rel="stylesheet" href="/assets/style.css?v=%s">' % CSS_VER)
+    if p["type"] == "home":
+        out.append("<script>document.documentElement.classList.add('js')</script>")
     out.extend(jsonld(o) for o in ld)
     out.append('<script src="https://analytics.ahrefs.com/analytics.js" data-key="3H/m3TJDsHGsbmWx7xrI7w" async></script>')
     # Visites venues de DuckDuckGo : un appel a un fichier vide, compte dans les statistiques Cloudflare
     out.append('<script>if(/^https:\\/\\/([a-z]+\\.)?duckduckgo\\.com\\//.test(document.referrer))fetch("/assets/ref-duckduckgo.txt",{cache:"no-store"})</script>')
     out.append("</head>\n<body>")
     out.append('<a class="skip" href="#main">Skip to main content</a>')
-    if p.get("band"):
-        out.append('<p class="topband">%s</p>' % esc(p["band"]))
     out.append(header(p["path"], nav))
     out.append('<div class="wrap">')
     out.append('<main id="main">')
@@ -223,12 +199,11 @@ def render(p, by_path):
         out.append("</article>")
 
     out.append('</main>')
-    out.append('<footer><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Email help@spfdkimdmarc.com</a></div>'
+    out.append('</div>')
+    out.append('<footer><h2>Who is behind it</h2><p>Built by a Linux systems engineer with more than ten years of running servers, DNS and email for agencies and their clients.</p><div class="links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/guides/">Setup guides</a><a href="/setup-service/">Setup service</a><a href="mailto:help@spfdkimdmarc.com">Email help@spfdkimdmarc.com</a></div>'
                '<p>Free SPF, DKIM and DMARC checker and record generator. Lookups run in your browser through public DNS-over-HTTPS resolvers; nothing is stored.</p></footer>')
-    out.append("</div>")
-    if p["path"] != "/404.html":
-        out.append(tabbar(p["path"]))
-        out.append(TAB_JS)
+    if p["type"] != "home":
+        out.append(COPY_JS)
     out.append("<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});});</script>")
     if p["type"] == "home":
         with open(os.path.join(HERE, "tool.js"), encoding="utf-8") as f:

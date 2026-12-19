@@ -130,6 +130,17 @@ function renderDmarc(){
 }
 ["dm-p","dm-rua"].forEach(function(id){ $(id).addEventListener("input", renderDmarc); });
 
+/* Les réglages n'apparaissent qu'après un contrôle, ou à la demande */
+function openBuilders(){ $("builders").classList.add("open"); $("b-open").parentNode.hidden = true; }
+function openFromHash(){ var h = location.hash; if (/^#(builders|h-spf|h-dkim|h-dmarc)$/.test(h)){ openBuilders(); var el = $(h.slice(1)); if (el) el.scrollIntoView(); } }
+$("b-open").addEventListener("click", function(){ openBuilders(); $("h-spf").scrollIntoView(); });
+document.addEventListener("click", function(e){ var a = e.target.closest('a[href*="#h-"]'); if (a){ openBuilders(); } });
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+function stamp(name, word, cls){
+  return '<li><svg viewBox="0 0 120 120" aria-hidden="true" class="'+cls+'"><circle cx="60" cy="60" r="55" stroke-width="4"'+(cls==="bad"?' stroke-dasharray="9 6"':'')+'/><circle cx="60" cy="60" r="45" stroke-width="1.5"/><text x="60" y="58" class="n">'+name+'</text><text x="60" y="80" class="w">'+word+'</text></svg><p class="vh">'+name+' '+word.toLowerCase()+'</p></li>';
+}
+
 /* Step 1: check */
 $("f-check").addEventListener("submit", async function(e){
   e.preventDefault();
@@ -161,9 +172,16 @@ $("f-check").addEventListener("submit", async function(e){
       out += status(p==="none" ? "warn" : "ok", p==="none" ? "DMARC found (monitoring only)" : "DMARC found", esc(dm)+(p==="none"?"<br>p=none does not protect your domain yet: move to quarantine once reports look clean.":""));
     }
     var todo = (out.match(/class="status (bad|warn)"/g)||[]).length;
+    if (res[0].Status !== 3 && !dmarcs.length) out += record("TXT", "_dmarc", "v=DMARC1; p=none", "c-fix");
     if (todo) out += '<p class="hire"><span>Prefer not to edit DNS yourself?</span><a class="btn" href="/setup-service/">Get my free audit</a><small>We fix SPF, DKIM and DMARC from 49 € / $49 per domain. You only pay if you go ahead.</small></p>';
+    if (res[0].Status !== 3){
+      var spfState = !spfs.length ? ["MISSING","bad"] : spfs.length > 1 ? ["SEVERAL","bad"] : /\+all\b/.test(spfs[0]) ? ["OPEN","bad"] : /[~-]all\b/.test(spfs[0]) ? ["FOUND","ok"] : ["CHECK","warn"];
+      var dmState = !dmarcs.length ? ["MISSING","bad"] : /;\s*p=none\b/i.test(dmarcs[0]) ? ["MONITOR","warn"] : ["FOUND","ok"];
+      out = '<ul class="marks">' + stamp("MX", mx.length ? "FOUND" : "NONE", mx.length ? "ok" : "warn") + stamp("SPF", spfState[0], spfState[1]) + stamp("DMARC", dmState[0], dmState[1]) + '</ul>' + out;
+    }
     if (res[0].Status !== 3) out = '<p class="verdict"><b>'+(todo ? todo+' of 3' : '3 of 3')+'</b><span>'+(todo ? (todo===1?'check needs':'checks need')+' attention' : 'checks passed')+' (MX, SPF, DMARC)</span></p>' + out;
     $("r-check").innerHTML = out;
+    $("example").hidden = true; openBuilders();
     var detected = [];
     var tokens = spfs.length===1 ? spfs[0].toLowerCase().split(/\s+/) : [];
     PROVIDERS.forEach(function(p){
@@ -183,7 +201,7 @@ $("f-check").addEventListener("submit", async function(e){
     }
     renderSpf(); renderDmarc();
   } catch(err){
-    $("r-check").innerHTML = status("bad","DNS lookup failed","Check your connection and try again. ("+esc(err.message)+")");
+    openBuilders(); $("r-check").innerHTML = status("bad","DNS lookup failed","Check your connection and try again. ("+esc(err.message)+")");
   } finally { b.disabled = false; b.textContent = "See my records"; }
 });
 
