@@ -5,7 +5,7 @@
 URL: https://spfdkimdmarc.com/guides/google-workspace/  
 Updated: 2026-10-21
 
-Google Workspace needs three records on your domain: an SPF include, a DKIM key you generate in the Admin console, and a DMARC policy. The whole setup takes about fifteen minutes of work, plus waiting for DNS. The values below come from Google's own documentation.
+Google Workspace needs three records on your domain. **SPF:** a TXT record `v=spf1 include:_spf.google.com ~all` on the domain itself. **DKIM:** a key you generate in the Admin console, published as a TXT record at `google._domainkey`. **DMARC:** a TXT record at `_dmarc`, starting with `p=none`. The whole setup takes about fifteen minutes of work, plus waiting for DNS. The values below come from Google's own documentation.
 
 **On this page**
 

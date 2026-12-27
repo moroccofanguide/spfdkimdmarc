@@ -51,6 +51,8 @@ This is why a message can show `spf=pass` and `dkim=pass` and still fail DMARC: 
 
 ## A safe rollout: none, quarantine, reject
 
+Provider-specific steps: [Google Workspace](https://spfdkimdmarc.com/guides/google-workspace/#dmarc), [Microsoft 365](https://spfdkimdmarc.com/guides/microsoft-365/#dmarc), [Zoho Mail](https://spfdkimdmarc.com/guides/zoho-mail/#dmarc), [OVHcloud](https://spfdkimdmarc.com/guides/ovhcloud/#dmarc).
+
 1. **Prerequisites.** SPF and DKIM are published and working for your main mail provider. Google recommends waiting 48 hours after setting them up before adding DMARC.
 2. **Monitor.** Publish `v=DMARC1; p=none; rua=mailto:…`. Nothing changes for delivery. Collect reports for two to four weeks, longer if you send monthly invoices or newsletters, so every sender shows up at least once.
 3. **Fix every legitimate source.** Each service listed in the reports that fails alignment needs either an SPF include (if it uses your Return-Path) or, better, DKIM signing with your domain.

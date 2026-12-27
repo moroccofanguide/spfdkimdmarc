@@ -33,10 +33,10 @@ A selector is just a name that lets one domain hold several keys. Common default
 
 | Provider | Selector | Record type |
 | --- | --- | --- |
-| Google Workspace | `google` (default prefix) | TXT |
-| Microsoft 365 | `selector1` and `selector2` | CNAME |
-| Zoho Mail | The name you choose, for example `zoho` | TXT |
-| OVHcloud MX Plan | `ovhmo…-selector1` and `-selector2` | CNAME |
+| [Google Workspace](https://spfdkimdmarc.com/guides/google-workspace/) | `google` (default prefix) | TXT |
+| [Microsoft 365](https://spfdkimdmarc.com/guides/microsoft-365/) | `selector1` and `selector2` | CNAME |
+| [Zoho Mail](https://spfdkimdmarc.com/guides/zoho-mail/) | The name you choose, for example `zoho` | TXT |
+| [OVHcloud MX Plan](https://spfdkimdmarc.com/guides/ovhcloud/) | `ovhmo…-selector1` and `-selector2` | CNAME |
 
 If you are not sure, read it from a real message. Send an email from your domain to a Gmail address, open it, choose **Show original**, and find the `DKIM-Signature` header. The value after `s=` is your selector. The same page shows `dkim=pass` or `dkim=fail` in the Authentication-Results header.
 

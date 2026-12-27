@@ -24,10 +24,10 @@
 <div class="tbl"><table>
 <thead><tr><th>Provider</th><th>Selector</th><th>Record type</th></tr></thead>
 <tbody>
-<tr><td>Google Workspace</td><td><code>google</code> (default prefix)</td><td>TXT</td></tr>
-<tr><td>Microsoft 365</td><td><code>selector1</code> and <code>selector2</code></td><td>CNAME</td></tr>
-<tr><td>Zoho Mail</td><td>The name you choose, for example <code>zoho</code></td><td>TXT</td></tr>
-<tr><td>OVHcloud MX Plan</td><td><code>ovhmo…-selector1</code> and <code>-selector2</code></td><td>CNAME</td></tr>
+<tr><td><a href="/guides/google-workspace/">Google Workspace</a></td><td><code>google</code> (default prefix)</td><td>TXT</td></tr>
+<tr><td><a href="/guides/microsoft-365/">Microsoft 365</a></td><td><code>selector1</code> and <code>selector2</code></td><td>CNAME</td></tr>
+<tr><td><a href="/guides/zoho-mail/">Zoho Mail</a></td><td>The name you choose, for example <code>zoho</code></td><td>TXT</td></tr>
+<tr><td><a href="/guides/ovhcloud/">OVHcloud MX Plan</a></td><td><code>ovhmo…-selector1</code> and <code>-selector2</code></td><td>CNAME</td></tr>
 </tbody></table></div>
 <p>If you are not sure, read it from a real message. Send an email from your domain to a Gmail address, open it, choose <strong>Show original</strong>, and find the <code>DKIM-Signature</code> header. The value after <code>s=</code> is your selector. The same page shows <code>dkim=pass</code> or <code>dkim=fail</code> in the Authentication-Results header.</p>
 <p>Then check it with the <a href="/#check">DKIM verifier</a> in step 3 of the checker.</p>

@@ -78,13 +78,14 @@
 <pre><code>v=spf1 include:spf.protection.outlook.com -all</code></pre>
 <h3>Zoho Mail only</h3>
 <pre><code>v=spf1 include:zoho.com ~all</code></pre>
+<p>The full Zoho setup is in the <a href="/guides/zoho-mail/">Zoho Mail guide</a>.</p>
 <p>With several Zoho services, Zoho documents <code>include:one.zoho.com</code>. Check the value for your data center in the Admin Console.</p>
 <h3>OVHcloud email (MX Plan, Email Pro, Exchange)</h3>
 <p>Europe and Africa:</p>
 <pre><code>v=spf1 include:mx.ovh.com ~all</code></pre>
 <p>Canada, Americas and Asia-Pacific (Email Pro is Europe and Africa only):</p>
 <pre><code>v=spf1 include:mx.ovh.ca ~all</code></pre>
-<p>Private Exchange uses your server's own <code>ip4:</code> and <code>ip6:</code> addresses.</p>
+<p>Private Exchange uses your server's own <code>ip4:</code> and <code>ip6:</code> addresses. The DKIM and DMARC steps are in the <a href="/guides/ovhcloud/">OVHcloud guide</a>.</p>
 <h3>Google Workspace plus your own web server</h3>
 <p>Typical when a website (WordPress, PrestaShop, a Laravel app) sends contact forms or order emails directly from its server:</p>
 <pre><code>v=spf1 include:_spf.google.com ip4:203.0.113.10 ~all</code></pre>

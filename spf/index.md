@@ -64,6 +64,8 @@ v=spf1 include:spf.protection.outlook.com -all
 v=spf1 include:zoho.com ~all
 ```
 
+The full Zoho setup is in the [Zoho Mail guide](https://spfdkimdmarc.com/guides/zoho-mail/).
+
 With several Zoho services, Zoho documents `include:one.zoho.com`. Check the value for your data center in the Admin Console.
 
 ### OVHcloud email (MX Plan, Email Pro, Exchange)
@@ -80,7 +82,7 @@ Canada, Americas and Asia-Pacific (Email Pro is Europe and Africa only):
 v=spf1 include:mx.ovh.ca ~all
 ```
 
-Private Exchange uses your server's own `ip4:` and `ip6:` addresses.
+Private Exchange uses your server's own `ip4:` and `ip6:` addresses. The DKIM and DMARC steps are in the [OVHcloud guide](https://spfdkimdmarc.com/guides/ovhcloud/).
 
 ### Google Workspace plus your own web server
 

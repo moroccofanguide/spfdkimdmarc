@@ -38,6 +38,7 @@
 <p>This is why a message can show <code>spf=pass</code> and <code>dkim=pass</code> and still fail DMARC: a newsletter platform sending with its own Return-Path and signing with <code>d=itsplatform.com</code> passes both checks for <em>its</em> domain, not yours. The fix is to set up the platform's custom domain authentication so it signs with your domain.</p>
 
 <h2 id="rollout">A safe rollout: none, quarantine, reject</h2>
+<p>Provider-specific steps: <a href="/guides/google-workspace/#dmarc">Google Workspace</a>, <a href="/guides/microsoft-365/#dmarc">Microsoft 365</a>, <a href="/guides/zoho-mail/#dmarc">Zoho Mail</a>, <a href="/guides/ovhcloud/#dmarc">OVHcloud</a>.</p>
 <ol>
 <li><strong>Prerequisites.</strong> SPF and DKIM are published and working for your main mail provider. Google recommends waiting 48 hours after setting them up before adding DMARC.</li>
 <li><strong>Monitor.</strong> Publish <code>v=DMARC1; p=none; rua=mailto:…</code>. Nothing changes for delivery. Collect reports for two to four weeks, longer if you send monthly invoices or newsletters, so every sender shows up at least once.</li>
