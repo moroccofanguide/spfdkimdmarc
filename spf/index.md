@@ -3,7 +3,7 @@
 > How an SPF record works, what each mechanism means, ready-to-use examples, why you can only have one record, and how to stay under the 10 DNS lookup limit.
 
 URL: https://spfdkimdmarc.com/spf/  
-Updated: 2026-12-18
+Updated: 2027-01-02
 
 SPF (Sender Policy Framework) is a TXT record on your domain that lists the servers allowed to send email for it. When a message arrives, the receiving server looks up that record and checks whether the connecting IP address is on the list. It is the oldest and simplest of the three checks, and also the easiest to break.
 

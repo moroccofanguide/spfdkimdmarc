@@ -3,7 +3,7 @@
 > What DMARC does, every tag explained, how alignment works, a safe path from p=none to reject, and what changed with RFC 9989.
 
 URL: https://spfdkimdmarc.com/dmarc/  
-Updated: 2026-12-18
+Updated: 2027-01-02
 
 DMARC (Domain-based Message Authentication, Reporting and Conformance) is the record that makes [SPF](https://spfdkimdmarc.com/spf/) and [DKIM](https://spfdkimdmarc.com/dkim/) actually protect your domain. It does three things: it requires the domain that passed SPF or DKIM to match the From address people see, it tells receivers what to do with mail that fails, and it asks them to send you reports.
 
@@ -83,7 +83,7 @@ Reporting services do this for you. Without it, receivers do not send the report
 
 In May 2026 the IETF published RFC 9989, the updated DMARC standard (often called DMARCbis), together with RFC 9990 for aggregate reports and RFC 9991 for failure reports. It replaces RFC 7489. Existing records keep working and the version stays `v=DMARC1`. The main changes:
 
-- **`pct` is removed.** It used to apply the policy to a percentage of failing mail. It is replaced by `t=y`, a test flag that steps the policy down one level. Note that `t=y` is not the same as the old `pct=0`.
+- **`pct` is removed.** It used to apply the policy to a percentage of failing mail. It is replaced by `t=y`, a test flag that steps the policy down one level. The RFC describes `t=y` and `t=n` as analogous to `pct=0` and `pct=100`.
 - **`rf` and `ri` are removed.** They were rarely used.
 - **`np` is added** to set a policy for non-existent subdomains, a common spoofing trick.
 - **The organizational domain is found by walking the DNS tree** instead of relying on the Public Suffix List.

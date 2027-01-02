@@ -3,7 +3,7 @@
 > Google Workspace SPF, DKIM and DMARC: the exact SPF include, where to generate the DKIM key, the google._domainkey record and DMARC.
 
 URL: https://spfdkimdmarc.com/guides/google-workspace/  
-Updated: 2026-10-21
+Updated: 2027-01-02
 
 Google Workspace needs three records on your domain. **SPF:** a TXT record `v=spf1 include:_spf.google.com ~all` on the domain itself. **DKIM:** a key you generate in the Admin console, published as a TXT record at `google._domainkey`. **DMARC:** a TXT record at `_dmarc`, starting with `p=none`. The whole setup takes about fifteen minutes of work, plus waiting for DNS. The values below come from Google's own documentation.
 
@@ -73,7 +73,7 @@ Wait until SPF and DKIM work (Google suggests 48 hours), then publish a monitori
 
 Use a dedicated mailbox or Google Group for `rua`, not a personal inbox. After a few weeks of clean reports, move to `p=quarantine`, then `p=reject`, as described in the [DMARC rollout](https://spfdkimdmarc.com/dmarc/#rollout).
 
-Google's help page still mentions the `pct` tag for gradual rollout. The current standard, RFC 9989, removed it in favor of `t=y`; see [what changed](https://spfdkimdmarc.com/dmarc/#rfc9989).
+Google's help page still mentions the `pct` tag for gradual rollout. The current standard, RFC 9989, removed it. Its test flag `t=y` covers the old `pct=0` case. See [what changed](https://spfdkimdmarc.com/dmarc/#rfc9989).
 
 ## Common problems
 

@@ -3,7 +3,7 @@
 > How DKIM signing works, how to find your selector, TXT vs CNAME records, 1024 vs 2048-bit keys, and fixes for common DKIM failures.
 
 URL: https://spfdkimdmarc.com/dkim/  
-Updated: 2026-10-21
+Updated: 2027-01-02
 
 DKIM (DomainKeys Identified Mail) adds a digital signature to every message you send. Your provider signs with a private key it keeps secret, and publishes the matching public key in your DNS. The receiving server fetches that key, verifies the signature, and knows two things: the message really was authorized by your domain, and it was not modified on the way.
 

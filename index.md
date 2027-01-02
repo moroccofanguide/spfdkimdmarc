@@ -3,7 +3,7 @@
 > Check your domain's SPF, DKIM and DMARC records and get the exact DNS entries for Google Workspace, Microsoft 365, Zoho Mail or OVHcloud. Free.
 
 URL: https://spfdkimdmarc.com/  
-Updated: 2026-12-18
+Updated: 2027-01-02
 
 ## Check your domain
 
@@ -53,7 +53,7 @@ Email was designed without any proof of who sent a message. SPF, DKIM and DMARC 
 
 [**SPF**A list of the servers allowed to send mail for your domain. Published as one TXT record on the domain itself.](https://spfdkimdmarc.com/spf/) [**DKIM**A cryptographic signature added to each message. The public key lives in DNS under a selector.](https://spfdkimdmarc.com/dkim/) [**DMARC**Ties SPF and DKIM to the From address, tells receivers what to do with failures, and sends you reports.](https://spfdkimdmarc.com/dmarc/)
 
-Since February 2024, Gmail and Yahoo require SPF or DKIM from every sender, and SPF, DKIM and a DMARC record from anyone sending more than 5,000 messages a day. Since May 2025, Outlook.com also requires SPF, DKIM and DMARC (at least p=none) from domains sending more than 5,000 messages a day. Mail that fails these checks is sent to spam or rejected.
+Since February 2024, Gmail and Yahoo require SPF or DKIM from every sender, and SPF, DKIM and a DMARC record from anyone sending more than 5,000 messages a day. Since May 2025, Outlook.com also requires SPF, DKIM and DMARC (at least p=none) from domains sending more than 5,000 messages a day. Microsoft says mail that fails these checks goes to Junk first, and may be rejected later, with no date announced.
 
 ## Step-by-step guides by provider
 
